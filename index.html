@@ -143,52 +143,53 @@ fieldset { min-inline-size:0 }
  .top-tag { display:none; }
 }
 
+/* Compact patient-facing layout */
+.hero { grid-template-columns:1fr; justify-items:center; text-align:center; gap:0; padding-block:clamp(48px,9vw,100px); }
+.hero-copy { max-width:700px; }
+.hero-copy>p { margin-inline:auto; }
+.hero-actions { justify-content:center; }
+.hero h1 { margin-top:0; }
+.section { padding-block:clamp(28px,5vw,64px); }
+.section-intro { margin-bottom:24px; }
+.section-intro h2 { margin-top:0; }
+.guidance-panel { min-height:240px; }
+@media (max-width:900px) {
+  .hero { padding-block:42px; }
+  .hero-actions { align-items:stretch; }
+  .section-intro { margin-bottom:18px; }
+  .guidance-panel { min-height:140px; }
+}
 </style>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
   <div class="site-shell">
     <header class="topbar">
-      <a class="brand" href="#home" aria-label="MediSathi home"><span class="brand-icon">✚</span><span>Medi<span class="brand-second">Sathi</span><small>Care with clarity</small></span></a>
+      <a class="brand" href="#home" aria-label="MediSathi home"><span class="brand-icon">✚</span><span>Medi<span class="brand-second">Sathi</span></span></a>
       <nav aria-label="Main navigation">
         <a href="#home" aria-current="page">Home</a>
         <a href="#compare">Compare medicines</a>
         <a href="#symptoms">Symptom guide</a>
         <a href="#how-it-works">How it works</a>
       </nav>
-      <span class="top-tag">India-first concept demo</span>
     </header>
 
     <main id="top" tabindex="-1">
       <div id="home" data-page>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <span class="eyebrow"><span class="status-dot"></span> Smarter medicine information, in one place</span>
-          <h1 id="hero-title">The right information.<br/><span>More affordable choices.</span></h1>
-          <p>Compare medicines by active ingredients, strength and formulation, and explore practical guidance for non-emergency symptoms. No guesswork about prescriptions.</p>
+          <h1 id="hero-title">Compare medicines.<br/><span>Understand your symptoms.</span></h1>
+          <p>Compare prices for matching medicine specifications and get non-emergency symptom guidance.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#compare">Compare a medicine <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="#symptoms">Describe symptoms</a></div>
-          <p class="hero-disclaimer">Prototype only. All brands and prices shown are fictional examples, not pharmacy quotes.</p>
-        </div>
-        <div class="hero-panel" aria-label="Comparison example">
-          <div class="hero-panel-head"><span>COMPOSITION MATCH</span><span class="soft-check">✓ Specification checked</span></div>
-          <div class="comparison-pair"><div class="fake-med"><span class="med-square navy">A</span><div><b>Demo Para A</b><small>Paracetamol 500 mg</small></div></div><strong>₹3.20 <small>/ tablet</small></strong></div>
-          <div class="match-connector">Same ingredients · strength · form · route · release</div>
-          <div class="comparison-pair"><div class="fake-med"><span class="med-square green">B</span><div><b>Demo Para B</b><small>Paracetamol 500 mg</small></div></div><strong>₹1.20 <small>/ tablet</small></strong></div>
-          <div class="savings-banner"><span>Illustrative unit-price difference</span><strong>62.5% lower</strong></div>
-          <div class="panel-caption">Potential substitution still requires a pharmacist or prescriber to confirm suitability.</div>
+          <p class="hero-disclaimer">Demo only. Medicine brands and prices are fictional.</p>
         </div>
       </section>
 
-      <section class="trust-row" aria-label="Platform focus">
-        <div><span class="trust-icon">≡</span><span><b>Composition-first</b><small>Not just similar brand names</small></span></div>
-        <div><span class="trust-icon">₹</span><span><b>Unit-price transparency</b><small>Compare like-for-like packs</small></span></div>
-        <div><span class="trust-icon">♧</span><span><b>Safety-aware guidance</b><small>No automated prescribing</small></span></div>
-      </section>
 
       </div>
 
       <section id="compare" data-page hidden class="section feature-section" aria-labelledby="compare-title">
-        <div class="section-intro"><div><span class="overline">01 / SMART COMPARISON</span><h2 id="compare-title">Find the same specification, at a different price.</h2><p>Our matching logic checks active ingredients, strength, dosage form, route and release type. Prices below are <b>fictional demo values</b>.</p></div><span class="feature-tag">Demo catalog · 7 medicines</span></div>
+        <div class="section-intro"><div><h2 id="compare-title">Compare medicines</h2><p>Matches use ingredients, strength, form, route and release type. <b>Fictional demo prices.</b></p></div></div>
         <div class="compare-layout">
           <div class="search-card">
             <label for="medicine-search">Search by medicine or ingredient</label>
@@ -196,17 +197,17 @@ fieldset { min-inline-size:0 }
             <label for="medicine-select">Select a medicine to compare</label>
             <select id="medicine-select"></select>
             <div id="selected-medicine" class="selected-medicine" aria-live="polite"></div>
-            <div class="soft-note"><b>Safety rule</b><p>Matching composition does not automatically authorize substitution. Bioequivalence, product approval, clinical factors and pharmacist or prescriber assessment also matter.</p></div>
+            <div class="soft-note"><b>Before switching</b><p>Ask your pharmacist or prescriber to confirm suitability. Matching specifications alone do not prove interchangeability.</p></div>
           </div>
-          <div class="results-card"><div class="results-header"><div><h3>Price comparison</h3><p id="results-count">Checking specifications...</p></div><span class="pill demo">Sample data</span></div><div id="comparison-results" aria-live="polite"></div><div id="nonmatching-results"></div><div class="official-source"><b>Want to check official prices?</b><p>This catalog is only a demonstration. Search the Government of India's NPPA Pharma Sahi Daam portal for published medicine price information.</p><a href="https://nppaipdms.gov.in/NPPA/PharmaSahiDaam/searchMedicine" target="_blank" rel="noopener noreferrer">Open NPPA price checker ↗</a></div></div>
+          <div class="results-card"><div class="results-header"><div><h3>Price comparison</h3><p id="results-count">Checking specifications...</p></div></div><div id="comparison-results" aria-live="polite"></div><div id="nonmatching-results"></div><div class="official-source"><b>Official medicine prices</b><a href="https://nppaipdms.gov.in/NPPA/PharmaSahiDaam/searchMedicine" target="_blank" rel="noopener noreferrer">Open NPPA price checker ↗</a></div></div>
         </div>
       </section>
 
       <section id="symptoms" data-page hidden class="section symptom-section" aria-labelledby="symptom-title">
-        <div class="section-intro"><div><span class="overline">02 / SMART SYMPTOM INFORMATION</span><h2 id="symptom-title">Describe how you feel. Understand next steps.</h2><p>Get educational, non-diagnostic self-care information. For an individual medicine, its dose, schedule and route must be verified from its approved label or your clinician's instructions.</p></div></div>
+        <div class="section-intro"><div><h2 id="symptom-title">Symptom guide</h2><p>Non-emergency information only. This is not a diagnosis or prescription.</p></div></div>
         <div class="symptom-layout">
           <form id="symptom-form" class="symptom-form">
-            <label for="symptom-description">What symptoms are you experiencing?</label>
+            <label for="symptom-description">Describe your symptoms</label>
             <div class="symptom-examples" id="symptom-examples" aria-label="Example symptoms">
               <button type="button" data-example="I have a mild headache since this morning.">Headache</button>
               <button type="button" data-example="I have a runny nose, sneezing and a mild cough.">Cold &amp; cough</button>
@@ -217,16 +218,16 @@ fieldset { min-inline-size:0 }
             <div class="form-two"><div><label for="age-group">Age group</label><select id="age-group" required><option value="">Select</option><option value="adult">Adult (18-64)</option><option value="child">Under 18</option><option value="older">65 or older</option></select></div><div><label for="duration">Duration</label><select id="duration" required><option value="">Select</option><option value="today">Today</option><option value="few">1-3 days</option><option value="long">More than 3 days</option></select></div></div>
             <label class="checkbox-line"><input id="higher-risk" type="checkbox" /> <span>Pregnant, possibly pregnant, or have a significant medical condition / take regular prescription medicines</span></label>
             <fieldset class="alert-fieldset"><legend>Do any of these apply?</legend><label class="checkbox-line"><input id="red-flag" type="checkbox" /> <span>Chest pain, severe breathing trouble, stroke-like symptoms, severe allergic reaction, severe confusion, fainting, or other urgent concern</span></label></fieldset>
-            <button class="btn btn-primary btn-wide" type="submit">Get educational guidance <span aria-hidden="true">→</span></button>
-            <p class="form-note">Nothing entered here is stored or sent to a server in this demo. This is not an emergency screening or diagnostic service.</p>
+            <button class="btn btn-primary btn-wide" type="submit">Get guidance <span aria-hidden="true">→</span></button>
+            <p class="form-note">Your answers stay in this browser. Not for emergencies.</p>
           </form>
-          <div class="guidance-panel" aria-live="polite" id="guidance-output" tabindex="-1"><div class="empty-state"><div class="empty-icon">✦</div><h3>Guidance starts here</h3><p>Enter symptoms to see common considerations, self-care measures and situations requiring professional assessment.</p><div class="guidance-steps"><span>1. Describe</span><span>2. Review safety</span><span>3. Explore next steps</span></div></div></div>
+          <div class="guidance-panel" aria-live="polite" id="guidance-output" tabindex="-1"><div class="empty-state"><h3>Your guidance</h3><p>Complete the form to see self-care information and when to seek help.</p></div></div>
         </div>
       </section>
 
-      <section id="how-it-works" data-page hidden class="section about-section" aria-labelledby="how-title"><div class="section-intro"><div><span class="overline">03 / BUILT FOR TRUST</span><h2 id="how-title">Useful technology with clinical boundaries.</h2></div></div><div class="info-grid"><article><span>01</span><h3>Verified medicine catalog</h3><p>Normalize ingredients, doses, formulations and regulatory status, then show source- and date-backed prices when licensed data becomes available.</p></article><article><span>02</span><h3>Rule-based safety checks</h3><p>Flag important symptom warnings and route complex cases to professionals, rather than guessing a diagnosis or prescription.</p></article><article><span>03</span><h3>Clinician-backed directions</h3><p>Display dose, timing and administration route from a verified OTC label or clinician-reviewed prescription, with patient-specific contraindication checks.</p></article></div></section>
+      <section id="how-it-works" data-page hidden class="section about-section" aria-labelledby="how-title"><div class="section-intro"><div><h2 id="how-title">How it works</h2></div></div><div class="info-grid"><article><h3>Compare prices</h3><p>Search for matching medicine specifications. The current catalog uses fictional products and prices.</p></article><article><h3>Check symptoms</h3><p>Get general information and seek urgent medical help for emergency symptoms.</p></article><article><h3>Use medicines safely</h3><p>Confirm substitutions with your pharmacist or prescriber. Follow verified label or clinician instructions for dose, timing and route.</p></article></div></section>
     </main>
-    <footer><div><b>MediSathi</b> <span>· Concept demonstration, not a pharmacy or medical service</span></div><a href="https://nppa.gov.in/en/pharma_sahi_daam" target="_blank" rel="noopener noreferrer">Government medicine pricing resource ↗</a></footer>
+    <footer><div><b>MediSathi</b> <span>· Demo only. Not a medical service.</span></div></footer>
   </div>
   <nav class="mobile-nav" aria-label="Mobile navigation">
     <a href="#home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
@@ -298,8 +299,7 @@ function refreshComparison() {
   const directions = element('div', 'directions-summary');
   for (const [label, value] of [
     ['Route', selected.route === 'oral' ? 'By mouth' : selected.route],
-    ['Dose', 'Not provided in demo'],
-    ['Timing', 'Check verified label / clinician instructions']
+    ['Dose and timing', 'Follow verified label or clinician instructions']
   ]) {
     const row = element('div');
     row.append(element('span', '', label));
@@ -372,8 +372,8 @@ function renderGuidance(event) {
     const ul = element('ul'); (topic?.care || ['Keep hydrated if appropriate and note changes in symptoms.', 'Speak with a healthcare professional for an assessment if symptoms continue.']).forEach(c => ul.append(element('li', '', c)));box.append(ul);root.append(box);
     guideBox(root, 'When to consult a professional', [topic?.review || 'Consult a healthcare professional if symptoms persist, worsen or concern you.']);
   }
-  guideBox(root, 'About medicine, dose, timing and route', ['This demo does not prescribe. A future production system should display medicine-specific instructions only when backed by verified approved labeling or by a qualified professional who has assessed the patient. Do not substitute or change treatment based solely on symptom text.']);
-  root.append(element('p', 'foot', 'Rule-based demo; not AI diagnosis, real-time emergency triage, or a medical-device validation. Symptom descriptions are processed only in this browser.'));
+  guideBox(root, 'About medicine, dose, timing and route', ['Follow verified medicine labeling or your clinician’s instructions for dose, timing and route. Do not start, switch or change treatment based solely on this guide.']);
+  root.append(element('p', 'foot', 'Rule-based demo. Not a diagnosis or emergency triage service. Answers stay in your browser.'));
   if (window.matchMedia('(max-width: 900px)').matches) { out.focus({preventScroll:true}); out.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); }
 }
 $('symptom-examples').addEventListener('click', (event) => {
