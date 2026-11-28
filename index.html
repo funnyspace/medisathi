@@ -159,6 +159,7 @@ fieldset { min-inline-size:0 }
   .section-intro { margin-bottom:18px; }
   .guidance-panel { min-height:140px; }
 }
+.medicine-search-area{position:relative;min-width:0}.medicine-search-area .search-input-wrap{margin-bottom:16px}.medicine-suggestions{position:absolute;z-index:30;inset-inline:0;top:100%;margin-top:-12px;max-height:min(340px,40vh);overflow:auto;background:white;border:1px solid #cadbd6;border-radius:10px;box-shadow:0 12px 32px #102d4322}.medicine-suggestions[hidden]{display:none!important}.medicine-suggestion{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:12px 14px;text-align:left;background:white;border:0;border-bottom:1px solid #e8eef1;cursor:pointer;color:var(--navy);font:inherit;min-height:48px;overflow-wrap:anywhere}.medicine-suggestion:hover,.medicine-suggestion[aria-selected=true]{background:#e9f6f0}.medicine-suggestion strong{font-size:14px}.medicine-suggestion small{font-size:12px;color:#52677b}.suggestion-empty{padding:12px;font-size:13px;color:#52677b}.reference-note{font-size:12px;color:#52677b;line-height:1.55}.reference-badge{font-size:11px;background:#fff4de;color:#79541c;padding:4px 7px;display:inline-block;border-radius:5px;margin-top:6px}.match-pricing strong{font-size:13px}.official-source{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -181,7 +182,7 @@ fieldset { min-inline-size:0 }
           <h1 id="hero-title">Compare medicines.<br/><span>Understand your symptoms.</span></h1>
           <p>Compare prices for matching medicine specifications and get non-emergency symptom guidance.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#compare">Compare a medicine <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="#symptoms">Describe symptoms</a></div>
-          <p class="hero-disclaimer">Demo only. Medicine brands and prices are fictional.</p>
+          <p class="hero-disclaimer">Reference catalog only. Brand formulations and prices are not verified.</p>
         </div>
       </section>
 
@@ -189,17 +190,17 @@ fieldset { min-inline-size:0 }
       </div>
 
       <section id="compare" data-page hidden class="section feature-section" aria-labelledby="compare-title">
-        <div class="section-intro"><div><h2 id="compare-title">Compare medicines</h2><p>Matches use ingredients, strength, form, route and release type. <b>Fictional demo prices.</b></p></div></div>
+        <div class="section-intro"><div><h2 id="compare-title">Compare medicines</h2><p>Search by brand or salt name. Reference brands are not verified substitutes; prices are not yet available.</p></div></div>
         <div class="compare-layout">
           <div class="search-card">
             <label for="medicine-search">Search by medicine or ingredient</label>
-            <div class="search-input-wrap"><span aria-hidden="true">⌕</span><input id="medicine-search" type="search" enterkeyhint="search" placeholder="e.g. paracetamol, cetirizine, metformin" autocomplete="off" value="paracetamol" /></div>
+            <div class="medicine-search-area"><div class="search-input-wrap"><span aria-hidden="true">⌕</span><input id="medicine-search" type="search" enterkeyhint="search" placeholder="e.g. Dolo, paracetamol, Zerodol" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="medicine-suggestions" /></div><div id="medicine-suggestions" class="medicine-suggestions" role="listbox" aria-label="Medicine suggestions" hidden></div></div>
             <label for="medicine-select">Select a medicine to compare</label>
             <select id="medicine-select"></select>
             <div id="selected-medicine" class="selected-medicine" aria-live="polite"></div>
             <div class="soft-note"><b>Before switching</b><p>Ask your pharmacist or prescriber to confirm suitability. Matching specifications alone do not prove interchangeability.</p></div>
           </div>
-          <div class="results-card"><div class="results-header"><div><h3>Price comparison</h3><p id="results-count">Checking specifications...</p></div></div><div id="comparison-results" aria-live="polite"></div><div id="nonmatching-results"></div><div class="official-source"><b>Official medicine prices</b><a href="https://nppaipdms.gov.in/NPPA/PharmaSahiDaam/searchMedicine" target="_blank" rel="noopener noreferrer">Open NPPA price checker ↗</a></div></div>
+          <div class="results-card"><div class="results-header"><div><h3>Other brand names</h3><p id="results-count">Select a medicine</p></div></div><div id="comparison-results" aria-live="polite"></div><div id="nonmatching-results"></div><div class="official-source"><b>Official medicine prices</b><a href="https://nppaipdms.gov.in/NPPA/PharmaSahiDaam/searchMedicine" target="_blank" rel="noopener noreferrer">Open NPPA price checker ↗</a></div></div>
         </div>
       </section>
 
@@ -225,7 +226,7 @@ fieldset { min-inline-size:0 }
         </div>
       </section>
 
-      <section id="how-it-works" data-page hidden class="section about-section" aria-labelledby="how-title"><div class="section-intro"><div><h2 id="how-title">How it works</h2></div></div><div class="info-grid"><article><h3>Compare prices</h3><p>Search for matching medicine specifications. The current catalog uses fictional products and prices.</p></article><article><h3>Check symptoms</h3><p>Get general information and seek urgent medical help for emergency symptoms.</p></article><article><h3>Use medicines safely</h3><p>Confirm substitutions with your pharmacist or prescriber. Follow verified label or clinician instructions for dose, timing and route.</p></article></div></section>
+      <section id="how-it-works" data-page hidden class="section about-section" aria-labelledby="how-title"><div class="section-intro"><div><h2 id="how-title">How it works</h2></div></div><div class="info-grid"><article><h3>Compare prices</h3><p>Search brand names and salt names. The uploaded reference lists common brand names; exact product specifications and prices require verification.</p></article><article><h3>Check symptoms</h3><p>Get general information and seek urgent medical help for emergency symptoms.</p></article><article><h3>Use medicines safely</h3><p>Confirm substitutions with your pharmacist or prescriber. Follow verified label or clinician instructions for dose, timing and route.</p></article></div></section>
     </main>
     <footer><div><b>MediSathi</b> <span>· Demo only. Not a medical service.</span></div></footer>
   </div>
@@ -238,98 +239,120 @@ fieldset { min-inline-size:0 }
   <script>
 'use strict';
 
-/** Fictional products and example prices. Not a medical or current retail data source. */
-const medicines = [
-  { id: 'para-a', name: 'Demo Para A', ingredients: [{ name: 'paracetamol', mg: 500 }], form: 'tablet', route: 'oral', release: 'immediate', packUnits: 10, packPriceINR: 32, regulated: 'Verify locally' },
-  { id: 'para-b', name: 'Demo Para B', ingredients: [{ name: 'paracetamol', mg: 500 }], form: 'tablet', route: 'oral', release: 'immediate', packUnits: 10, packPriceINR: 12, regulated: 'Verify locally' },
-  { id: 'para-er', name: 'Demo Para ER', ingredients: [{ name: 'paracetamol', mg: 650 }], form: 'tablet', route: 'oral', release: 'extended', packUnits: 10, packPriceINR: 56, regulated: 'Verify locally' },
-  { id: 'cet-a', name: 'Demo Cet A', ingredients: [{ name: 'cetirizine', mg: 10 }], form: 'tablet', route: 'oral', release: 'immediate', packUnits: 10, packPriceINR: 40, regulated: 'Verify locally' },
-  { id: 'cet-b', name: 'Demo Cet B', ingredients: [{ name: 'cetirizine', mg: 10 }], form: 'tablet', route: 'oral', release: 'immediate', packUnits: 10, packPriceINR: 25, regulated: 'Verify locally' },
-  { id: 'met-ir', name: 'Demo Met IR', ingredients: [{ name: 'metformin', mg: 500 }], form: 'tablet', route: 'oral', release: 'immediate', packUnits: 10, packPriceINR: 18, regulated: 'Prescription only: verify' },
-  { id: 'met-sr', name: 'Demo Met SR', ingredients: [{ name: 'metformin', mg: 500 }], form: 'tablet', route: 'oral', release: 'sustained', packUnits: 10, packPriceINR: 30, regulated: 'Prescription only: verify' }
-];
-
-const $ = (id) => document.getElementById(id);
-const formatINR = (value) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
-const ingredientsLabel = (medicine) => medicine.ingredients.map((v) => `${v.name[0].toUpperCase()}${v.name.slice(1)} ${v.mg} mg`).join(' + ');
-const key = (medicine) => [
-  ...medicine.ingredients.map((v) => `${v.name.toLowerCase()}:${v.mg}`).sort(),
-  medicine.form.toLowerCase(), medicine.route.toLowerCase(), medicine.release.toLowerCase()
-].join('|');
-const unitPrice = (medicine) => medicine.packPriceINR / medicine.packUnits;
-
+/** Reference-only catalog transcribed from PRINT FORMET.pdf, cross-checked against the category outline in PAIN KILLER.docx.
+ * Brand/ingredient mappings, strength, form, route, release, regulatory status and prices are NOT independently verified.
+ * Some ambiguous/conflicting brand entries are withheld. No dosing or treatment claims imported.
+ */
+const catalog = [{"id":"ref-1","page":1,"category":"Pain, fever & swelling","salt":"Paracetamol tablet 500 mg / 650 mg","brands":["Dolo 650","Crocin 650","Calpol 650","Paracetamol 500mg","T-98"]},{"id":"ref-2","page":1,"category":"Pain, fever & swelling","salt":"Nimesulide 100 mg","brands":["Nise","Nimulid","Nicip","Nimeson","Nobel"]},{"id":"ref-3","page":1,"category":"Pain, fever & swelling","salt":"Nimesulide + Paracetamol","brands":["Nimup Plus","Nice P","Nimcold"]},{"id":"ref-4","page":1,"category":"Pain, fever & swelling","salt":"Ibuprofen 200 mg / 400 mg","brands":["Brufen","Ibugesic","Advil"]},{"id":"ref-5","page":1,"category":"Pain, fever & swelling","salt":"Ibuprofen + Paracetamol","brands":["Combiflam","Ibugesic Plus","Flexon"]},{"id":"ref-6","page":1,"category":"Pain, fever & swelling","salt":"Aceclofenac 100 mg","brands":["Hifenac","Dolokind","Zerodol","Acenac","Aceclo","Acemiz"]},{"id":"ref-7","page":1,"category":"Pain, fever & swelling","salt":"Aceclofenac + Paracetamol","brands":["Zerodol-P","Hifenac-P","Acenac-P"]},{"id":"ref-8","page":1,"category":"Pain, fever & swelling","salt":"Aceclofenac + Paracetamol + Serratiopeptidase","brands":["Zerodol-SP","Hifenac-SP","Acenac-SP"]},{"id":"ref-9","page":1,"category":"Pain, fever & swelling","salt":"Diclofenac + Paracetamol + Serratiopeptidase","brands":["Zobid-SP","Powergesic-SP","Mobiwalk-SP"]},{"id":"ref-10","page":1,"category":"Pain, fever & swelling","salt":"Diclofenac 50 mg","brands":["Voveran","Dicloran","Reactin","Inac","Jonac"]},{"id":"ref-11","page":1,"category":"Pain, fever & swelling","salt":"Diclofenac SR 100 mg","brands":["Voveran SR","Reactin SR"]},{"id":"ref-12","page":1,"category":"Pain, fever & swelling","salt":"Diclofenac + Paracetamol","brands":["Voveran Plus","Dolopar D"]},{"id":"ref-13","page":1,"category":"Pain, fever & swelling","salt":"Diclofenac + Paracetamol + Chlorzoxazone","brands":["Myospaz-D","Zobid-MR","Flexura D"]},{"id":"ref-14","page":1,"category":"Pain, fever & swelling","salt":"Ibuprofen + Paracetamol + Chlorzoxazone","brands":["Combiflam MR","Flexon-MR"]},{"id":"ref-15","page":1,"category":"Pain, fever & swelling","salt":"Serratiopeptidase 10 mg","brands":[]},{"id":"ref-16","page":1,"category":"Pain, fever & swelling","salt":"Aceclofenac + Paracetamol + Tramadol","brands":[]},{"id":"ref-17","page":1,"category":"Pain, fever & swelling","salt":"Tramadol capsule 50 mg / 100 mg","brands":["Tramazac","Tramasure","Doltram","Contramal"]},{"id":"ref-18","page":2,"category":"Antibiotics","salt":"Azithromycin tablet 250 mg / 500 mg","brands":["Azithral","Zithromax","Azee","Azomax"]},{"id":"ref-19","page":2,"category":"Antibiotics","salt":"Ofloxacin + Ornidazole tablet","brands":["O2","Orni-O","Oflox-OZ","Zanocin-OZ"]},{"id":"ref-20","page":2,"category":"Antibiotics","salt":"Amoxicillin + Clavulanic Acid tablet","brands":["Augmentin","Moxikind-CV","Clamp","Curam"]},{"id":"ref-21","page":2,"category":"Antibiotics","salt":"Metronidazole tablet","brands":["Flagyl","Metrogyl","Metron","Zentrogyl"]},{"id":"ref-22","page":2,"category":"Antibiotics","salt":"Cefixime tablet 100 mg / 200 mg","brands":["Taxim-O","Zifi","Cefix"]},{"id":"ref-23","page":2,"category":"Antibiotics","salt":"Cefixime + Ofloxacin","brands":["Zifi-O"]},{"id":"ref-24","page":2,"category":"Antibiotics","salt":"Norfloxacin tablet 400 mg","brands":["Norflokind","Norilet","Norflox"]},{"id":"ref-25","page":2,"category":"Urinary medicines","salt":"Urinary alkalizer syrup (composition unspecified)","brands":["Cital","Alkasol","Citralka","Citro-Soda"]},{"id":"ref-26","page":2,"category":"Antibiotics","salt":"Cefpodoxime tablet 200 mg","brands":["Cepodem","Orelox","Cefoprox","Podoxime"]},{"id":"ref-27","page":2,"category":"Antibiotics","salt":"Ciprofloxacin tablet 500 mg / 750 mg","brands":["Ciplox","Ciprobid","Cifran","Ciprova"]},{"id":"ref-28","page":2,"category":"Antibiotics","salt":"Ciprofloxacin + Tinidazole","brands":["Ciplox-TZ","Zanocin-TZ"]},{"id":"ref-29","page":2,"category":"Antibiotics","salt":"Levofloxacin 500 mg","brands":["Levoflox","Levoday","Tavanic"]},{"id":"ref-30","page":2,"category":"Deworming","salt":"Albendazole tablet 400 mg","brands":["Zentel","Wormin","Alworm","Albomar","Bandy"]},{"id":"ref-31","page":3,"category":"Cough syrups","salt":"Chlorpheniramine + Dextromethorphan + Phenylephrine syrup","brands":["Piriton CS","Corex D","Torex D","Codistar","Chericof-D"]},{"id":"ref-32","page":3,"category":"Cough syrups","salt":"Paracetamol + Chlorpheniramine (CPM) + Phenylephrine syrup","brands":["Sinarest Syrup","Coldrin Syrup"]},{"id":"ref-33","page":3,"category":"Cough syrups","salt":"Ambroxol hydrochloride syrup","brands":["Ambrosol","Mucolite","Mucosolvan"]},{"id":"ref-34","page":3,"category":"Cough syrups","salt":"Salbutamol syrup","brands":["Asthalin Syrup","Salbair","Ventorlin"]},{"id":"ref-35","page":3,"category":"Cough syrups","salt":"Guaiphenesin + Terpin + Ammonium Chloride + Chlorpheniramine (CPM) syrup","brands":["Grilinctus Syrup","Ascoril-C","Kuff Q"]},{"id":"ref-36","page":3,"category":"Cough syrups","salt":"Ambroxol + Guaiphenesin + Terbutaline + Menthol syrup","brands":["Bro-Zedex"]},{"id":"ref-37","page":3,"category":"Cough syrups","salt":"Diphenhydramine + Ammonium Chloride + Menthol syrup","brands":["Benadryl","Histyryl-D","Cofryl"]},{"id":"ref-38","page":4,"category":"Pediatric medicines","salt":"Chlorpheniramine maleate (CPM) drops","brands":["Piriton Drops","T-Minic Drops"]},{"id":"ref-39","page":4,"category":"Pediatric medicines","salt":"Ambroxol drops","brands":["Mucolite Drops","Ambrodil Drops"]},{"id":"ref-40","page":4,"category":"Pediatric medicines","salt":"Salbutamol syrup / drops","brands":["Asthalin Drops","Ventorlin Drops"]},{"id":"ref-41","page":4,"category":"Pediatric medicines","salt":"Paracetamol + Phenylephrine + Chlorpheniramine (CPM) liquid","brands":["T-Minic Syrup","Coldrin Drops"]},{"id":"ref-42","page":4,"category":"Pediatric medicines","salt":"Diphenhydramine + Ammonium Chloride liquid","brands":[]},{"id":"ref-43","page":4,"category":"Pediatric medicines","salt":"Guaiphenesin + Terbutaline + Ambroxol liquid","brands":["Ascoril LS Junior","Brozeet LS Drops"]},{"id":"ref-44","page":5,"category":"Acidity & gastritis","salt":"Ranitidine 150 mg / 300 mg","brands":["Zinetac","Rantac","Aciloc"]},{"id":"ref-45","page":5,"category":"Acidity & gastritis","salt":"Omeprazole","brands":["Omez","Ocid","Omizac","Omep"]},{"id":"ref-46","page":5,"category":"Acidity & gastritis","salt":"Pantoprazole","brands":["Pantocid","Pantop","Pan 40","Pansec"]},{"id":"ref-47","page":5,"category":"Acidity & gastritis","salt":"Omeprazole + Domperidone","brands":["Omez-D","Ocid-D","Omee-D"]},{"id":"ref-48","page":5,"category":"Acidity & gastritis","salt":"Pantoprazole + Domperidone","brands":["Pantocid-D","Pan-D","Pansec-D","Pantop-D"]},{"id":"ref-49","page":5,"category":"Acidity & gastritis","salt":"Ranitidine + Ondansetron","brands":["Rantac-O","Zinetac-O","Ondem-R"]},{"id":"ref-50","page":5,"category":"Acidity & gastritis","salt":"Antacid syrup (composition unspecified)","brands":["Digene","Gelusil","Mucaine Gel"]},{"id":"ref-51","page":5,"category":"Antispasmodics","salt":"Dicyclomine 10 mg","brands":[]},{"id":"ref-52","page":5,"category":"Antispasmodics","salt":"Atropine + Dicyclomine injection","brands":[]},{"id":"ref-53","page":5,"category":"Antispasmodics","salt":"Dicyclomine + Paracetamol","brands":["Cyclopam-P","Spaswin Plus","Spas-D"]},{"id":"ref-54","page":5,"category":"Antispasmodics","salt":"Drotaverine 40 mg","brands":["Drotin","No-Spa","Spasmonil","Spasmokem","Drotal"]},{"id":"ref-55","page":5,"category":"Antispasmodics","salt":"Drotaverine + Mefenamic Acid","brands":["Drotin-M","Spasmonil Plus","Spasmokem-MF"]},{"id":"ref-56","page":6,"category":"Constipation","salt":"Bisacodyl tablet","brands":["Dulcolax"]},{"id":"ref-57","page":6,"category":"Constipation","salt":"Isabgol Bhoosi (Psyllium Husk)","brands":["Sat Isabgol","Recolon","Pet Safa"]},{"id":"ref-58","page":6,"category":"Constipation","salt":"Milk of Magnesia + Liquid Paraffin liquid","brands":["Cremaffin"]},{"id":"ref-59","page":6,"category":"Constipation","salt":"Lactulose syrup","brands":["Duphalac","Looz","Evict","Lactulax"]},{"id":"ref-60","page":6,"category":"Constipation","salt":"Paraffin + Milk of Magnesia + Sodium Picosulfate","brands":["Cremaffin Plus","Soframix","Softovac"]},{"id":"ref-61","page":6,"category":"Constipation","salt":"Glycerin suppositories (rectal)","brands":["Glycilax","Evacuol"]},{"id":"ref-62","page":6,"category":"Constipation","salt":"Sodium Phosphate enema (rectal)","brands":["Fleet Enema","Anemax","Evac Enema"]},{"id":"ref-63","page":6,"category":"Antiemetics","salt":"Metoclopramide","brands":["Perinorm","Reglan"]},{"id":"ref-64","page":6,"category":"Antiemetics","salt":"Domperidone","brands":["Domstal","Vomistop","Motilium"]},{"id":"ref-65","page":6,"category":"Antiemetics","salt":"Ondansetron","brands":["Ondem","Emeset","Vomikind"]},{"id":"ref-66","page":7,"category":"Diarrhea & probiotics","salt":"Loperamide","brands":["Eldoper","Lopamide","Imodium"]},{"id":"ref-67","page":7,"category":"Diarrhea & probiotics","salt":"Enteroquinol (Iodochlorhydroxyquinoline)","brands":["Enteroquinol","Yodoxin"]},{"id":"ref-68","page":7,"category":"Diarrhea & probiotics","salt":"Lactic Acid Bacillus tablets (strain and strength unspecified)","brands":["Sporlac","Bifilac","Vizylac","Ecobion"]},{"id":"ref-69","page":7,"category":"Diarrhea & probiotics","salt":"Sporlac sachet / powder (composition unspecified)","brands":["Sporlac DS","Darolac","Bifilac Sachet"]},{"id":"ref-70","page":7,"category":"Vertigo & nausea","salt":"Prochlorperazine mouth-dissolving tablet","brands":["Stemetil MD","Vertin-P","Vomistop P"]},{"id":"ref-71","page":7,"category":"Vertigo & nausea","salt":"Cinnarizine 25 mg","brands":["Stugeron","Cinnarest","Vertizac"]},{"id":"ref-72","page":7,"category":"Vertigo & nausea","salt":"Betahistine 8 mg / 16 mg","brands":["Vertin","B-Stat","Histinorm"]},{"id":"ref-73","page":7,"category":"Sleeping medicines","salt":"Alprazolam 0.25 mg / 0.5 mg","brands":["Alprax","Restyl","Xanax"]},{"id":"ref-74","page":8,"category":"Antiallergic medicines","salt":"Cetirizine 10 mg","brands":["Cetzine","Alerid","Zyncet","Okacet"]},{"id":"ref-75","page":8,"category":"Antiallergic medicines","salt":"Levocetirizine 5 mg / 10 mg","brands":["Levozet","Xyzal","LCZ","Vozet","Levocet"]},{"id":"ref-76","page":8,"category":"Antiallergic medicines","salt":"Pheniramine 25 mg / 50 mg","brands":["Avil","Avomin"]},{"id":"ref-77","page":8,"category":"Antiallergic medicines","salt":"Hydroxyzine 10 mg / 25 mg","brands":["Atarax","Hydrax","Hyzine","Zyxine"]},{"id":"ref-78","page":8,"category":"Steroids","salt":"Dexamethasone 0.5 mg","brands":["Dexona","Decmax","Dexasone"]},{"id":"ref-79","page":8,"category":"Steroids","salt":"Betamethasone 0.5 mg","brands":["Betnesol","Celestone"]},{"id":"ref-80","page":8,"category":"Steroids","salt":"Prednisolone 10 mg / 20 mg","brands":["Omnacortil","Predmet","Pediapred"]},{"id":"ref-81","page":8,"category":"Antiallergic medicines","salt":"Chlorpheniramine Maleate (CPM)","brands":[]},{"id":"ref-82","page":8,"category":"Antiallergic medicines","salt":"Fexofenadine","brands":["Allegra","Fexova","Telfast","Fexodil","Fxol"]},{"id":"ref-83","page":8,"category":"Antiallergic medicines","salt":"Diphenhydramine","brands":["Histaryl","Sedinil"]},{"id":"ref-84","page":8,"category":"Cold & allergy combinations","salt":"Cetirizine + Pseudoephedrine + Paracetamol","brands":["Coldrid","ZyrCold","Coldfen"]},{"id":"ref-85","page":8,"category":"Cold & allergy combinations","salt":"Phenylephrine + Chlorpheniramine Maleate + Paracetamol","brands":["Okacet Cold","Decold Total","Nice Cold","D-Cold"]},{"id":"ref-86","page":9,"category":"Vitamins & minerals","salt":"B-complex + Vitamin C capsule","brands":["Becosules"]},{"id":"ref-87","page":9,"category":"Vitamins & minerals","salt":"Vitamin B1 + B6 + B12 tablet","brands":["Neurobion Forte"]},{"id":"ref-88","page":9,"category":"Vitamins & minerals","salt":"Folic Acid tablet 5 mg","brands":["Folvite","Macfolate","Folicure","Folinal"]},{"id":"ref-89","page":9,"category":"Vitamins & minerals","salt":"Ferrous Sulphate + Folic Acid tablet","brands":["Fefol"]},{"id":"ref-90","page":9,"category":"Vitamins & minerals","salt":"Calcium + Vitamin D3 tablet","brands":["Shelcal-500","Calcimax","Ostocalcium"]},{"id":"ref-91","page":9,"category":"Vitamins & minerals","salt":"Vitamin E capsule 200–400 mg","brands":["Evion 400","Evion Forte","E-Cell"]},{"id":"ref-92","page":9,"category":"Vitamins & minerals","salt":"Vitamin C tablet 500 mg","brands":["Limcee","Celin","Ceevit","Shelcee"]},{"id":"ref-93","page":9,"category":"Vitamins & minerals","salt":"Vitamin A tablet 5000 IU","brands":["A-Vit","Retinol","Vita-A","Aquasol A"]},{"id":"ref-94","page":9,"category":"Vitamins & minerals","salt":"Calcium suspension","brands":["Shelcal Syrup","Calcimax-P Syrup","Ostocalcium Syrup"]},{"id":"ref-95","page":9,"category":"Digestive medicines","salt":"Digestive enzyme syrup (composition unspecified)","brands":["Aristozyme","Enzar","Digiplex","Unienzyme"]},{"id":"ref-96","page":9,"category":"Other medicines","salt":"Cyproheptadine syrup","brands":["Cypon Syrup","Cyprex","Appetone","Megarich"]},{"id":"ref-97","page":9,"category":"Other medicines","salt":"Cyproheptadine tablet 2 mg / 4 mg","brands":["Ciplactin","Cypotin","Periactin","Appirol"]},{"id":"ref-98","page":10,"category":"Pediatric medicines","salt":"Paracetamol syrup / drops","brands":["Calpol","Crocin DS","P-250","T-98","Pacimol"]},{"id":"ref-99","page":10,"category":"Pediatric medicines","salt":"Mefenamic Acid syrup","brands":["Meftal-P","Mefkind-P","Meftagesic","Flexi-M"]},{"id":"ref-100","page":10,"category":"Pediatric medicines","salt":"Paracetamol + Mefenamic Acid liquid","brands":["Paramef"]},{"id":"ref-101","page":10,"category":"Pediatric medicines","salt":"Neopeptine syrup / drops (composition unspecified)","brands":["Neopeptine","Eldopeptine"]},{"id":"ref-102","page":10,"category":"Pediatric medicines","salt":"Colicaid drops (composition unspecified)","brands":["Colicaid","Cyclopam Drops","Colimex"]},{"id":"ref-103","page":10,"category":"Pediatric medicines","salt":"Figolax drops (composition unspecified)","brands":["Figolax Drops","Looz Baby Drops","Duphalac Baby"]},{"id":"ref-104","page":10,"category":"Pediatric medicines","salt":"Ibugesic Plus syrup","brands":["Ibugesic Plus","Combiflam Syrup","Ibumol P"]},{"id":"ref-105","page":10,"category":"Pediatric medicines","salt":"Cetirizine syrup","brands":["Alerid Syrup","Cetzine Syrup","Zyrtec","Okacet"]},{"id":"ref-106","page":10,"category":"Pediatric medicines","salt":"Anticold syrup (source lists Paracetamol + CPM + Phenylephrine)","brands":["Maxtra P"]},{"id":"ref-107","page":10,"category":"Pediatric medicines","salt":"Sporlac sachet (Lactic acid bacillus)","brands":["Sporlac","Darolac","Bifilac","Prolin"]},{"id":"ref-108","page":10,"category":"Pediatric medicines","salt":"Ofloxacin + Ornidazole syrup","brands":["O2 Kid Syrup","Orni-O Syrup","Oflox-OZ Kid"]},{"id":"ref-109","page":10,"category":"Pediatric medicines","salt":"Amoxicillin + Clavulanic Acid syrup","brands":["Augmentin Duo","Moxikind-CV","Clamp-Kid"]},{"id":"ref-110","page":10,"category":"Pediatric medicines","salt":"Levocetirizine liquid (source row Lecope-V)","brands":["Levocet","Lcz Kid"]},{"id":"ref-111","page":10,"category":"Pediatric medicines","salt":"Azithromycin syrup (source lists 100 / 200 mg; concentration unspecified)","brands":["Azithral 200","Azee 100/200","Zithrox 200"]},{"id":"ref-112","page":10,"category":"Pediatric medicines","salt":"Albendazole suspension","brands":["Zentel","Alworm","Wormin","Medazole"]},{"id":"ref-113","page":10,"category":"Pediatric medicines","salt":"Aristozyme drops (composition unspecified)","brands":["Aristozyme Drops","Enzocid Drops","Unizyme Baby"]},{"id":"ref-114","page":10,"category":"Pediatric medicines","salt":"Multivitamin syrup (composition unspecified)","brands":["Zincovit Syrup","Becosules Syrup","A to Z Syrup"]},{"id":"ref-115","page":10,"category":"Pediatric medicines","salt":"Multivitamin drops (composition unspecified)","brands":["Zincovit Drops","Polybion Drops","Tonoferon Drops"]},{"id":"ref-116","page":11,"category":"Eye medicines","salt":"Ciprofloxacin eye drops","brands":["Ciplox Eye Drops","Cifran Eye","OcuFlox"]},{"id":"ref-117","page":11,"category":"Eye medicines","salt":"Ciprofloxacin eye ointment","brands":["Ciplox Eye Ointment","Cifran Ointment","Zoxan Eye Oint."]},{"id":"ref-118","page":11,"category":"Eye medicines","salt":"Chloramphenicol eye preparation","brands":["Chlorocol","Chloroptic","Clodrop","Clozen"]},{"id":"ref-119","page":11,"category":"Eye medicines","salt":"Ciprofloxacin + Dexamethasone eye drops","brands":["Ciplox-D","Zoxan-D","Cifran-D","C-Dex"]},{"id":"ref-120","page":11,"category":"Eye medicines","salt":"Tobramycin + Dexamethasone eye drops","brands":["Tobradex","Toba DM","Tobradew","Tobazon-D"]},{"id":"ref-121","page":11,"category":"Eye medicines","salt":"Carboxymethylcellulose eye drops","brands":["Refresh Tears","TearEye","Lubricare","Lubtear"]},{"id":"ref-122","page":11,"category":"Eye medicines","salt":"Flurbiprofen eye drops","brands":["Flur","Flurone","Ocufen"]},{"id":"ref-123","page":11,"category":"Eye medicines","salt":"Moxifloxacin eye drops","brands":["MoxiDrop","Moxigram","Moxicip","Vigamox"]},{"id":"ref-124","page":11,"category":"Ear medicines","salt":"Clotrimazole + Neomycin + Beclomethasone ear drops","brands":[]},{"id":"ref-125","page":11,"category":"Ear medicines","salt":"Anti-wax ear drops (composition unspecified)","brands":["Soliwax","Waxolve","Clearwax"]},{"id":"ref-126","page":11,"category":"Ear medicines","salt":"Ciprofloxacin + Dexamethasone ear drops","brands":["Ciplox-D Ear Drops","Zoxan-D","Otocin-D"]},{"id":"ref-127","page":11,"category":"Ear medicines","salt":"Otek AC ear drops (composition unspecified)","brands":["Otek-AC","Earclin-AC","Otizac"]},{"id":"ref-128","page":12,"category":"Women's health","salt":"Norethisterone tablet 5 mg","brands":["Primolut-N","Regestrone","Normens"]},{"id":"ref-129","page":12,"category":"Women's health","salt":"Tranexamic Acid tablet","brands":["Pause","Tranexa","Trixonex"]},{"id":"ref-130","page":12,"category":"Women's health","salt":"Ethamsylate tablet","brands":["Ethasyl","Hemsy"]},{"id":"ref-131","page":12,"category":"Women's health","salt":"Mala-N tablet (composition unspecified)","brands":["Mala-N"]},{"id":"ref-132","page":12,"category":"Women's health","salt":"Mala-D tablet (composition unspecified)","brands":["Mala-D"]},{"id":"ref-133","page":12,"category":"Women's health","salt":"Overal-G tablet (composition unspecified)","brands":["Overal-G"]},{"id":"ref-134","page":12,"category":"Women's health","salt":"Overal-L tablet (composition unspecified)","brands":["Ovral-L"]},{"id":"ref-135","page":12,"category":"Women's health","salt":"Saheli tablet (composition unspecified)","brands":["Saheli"]},{"id":"ref-136","page":12,"category":"Women's health","salt":"Clotrimazole vaginal tablet","brands":["Candid-V6","Canesten-V","Clocip-V"]},{"id":"ref-137","page":12,"category":"Women's health","salt":"Fluconazole tablet 150 mg","brands":["Forcan","Zocon"]},{"id":"ref-138","page":13,"category":"Skin medicines","salt":"Clotrimazole cream","brands":["Candid","Canesten","Clocip"]},{"id":"ref-139","page":13,"category":"Skin medicines","salt":"Soframycin cream (composition unspecified)","brands":["Soframycin"]},{"id":"ref-140","page":13,"category":"Skin medicines","salt":"Clotrimazole + Beclomethasone + Neomycin cream","brands":[]},{"id":"ref-141","page":13,"category":"Skin medicines","salt":"Silver Sulfadiazine cream","brands":["Silverex","Silvazine"]},{"id":"ref-142","page":13,"category":"Skin medicines","salt":"Ketoconazole cream","brands":["Nizral Cream","K-Zole","Ketoderm"]},{"id":"ref-143","page":13,"category":"Skin medicines","salt":"Luliconazole cream","brands":["Lulifin","Lulican","Lulimac"]},{"id":"ref-144","page":13,"category":"Skin medicines","salt":"Clobetasol cream","brands":["Lobate","Tenovate","Clop"]},{"id":"ref-145","page":13,"category":"Skin medicines","salt":"Clobetasol + Gentamicin cream","brands":["Clop-G","Lobate-G","Topinate-G"]},{"id":"ref-146","page":13,"category":"Skin medicines","salt":"Povidone Iodine ointment 5% / 10%","brands":["Betadine Ointment","Wokadine Ointment"]},{"id":"ref-147","page":13,"category":"Skin medicines","salt":"Thrombophob ointment (composition unspecified)","brands":["Thrombophob"]},{"id":"ref-148","page":13,"category":"Skin medicines","salt":"Permethrin soap","brands":["Zoowa Soap","Permiskin","Scabper Soap"]},{"id":"ref-149","page":13,"category":"Skin medicines","salt":"Povidone Iodine gargle","brands":["Betadine Gargle","Wokadine Gargle"]},{"id":"ref-150","page":13,"category":"Skin medicines","salt":"Clotrimazole powder","brands":["Candid Dusting Powder","Clocip Powder"]},{"id":"ref-151","page":14,"category":"Skin medicines","salt":"Povidone Iodine liquid","brands":["Betadine Solution","Wokadine Solution"]},{"id":"ref-152","page":14,"category":"Skin medicines","salt":"Diclofenac spray","brands":["Voveran Spray"]},{"id":"ref-153","page":14,"category":"Skin medicines","salt":"Diclofenac gel","brands":["Voveran Gel"]},{"id":"ref-154","page":14,"category":"Skin medicines","salt":"Permethrin lotion","brands":["Permite Lotion","Scabper Lotion","Mediker Rx"]},{"id":"ref-155","page":14,"category":"Skin medicines","salt":"Ketoconazole shampoo","brands":["Nizral Shampoo","Ketomac Shampoo"]},{"id":"ref-156","page":14,"category":"Skin medicines","salt":"Antiseptic liquid (composition unspecified)","brands":["Dettol","Savlon"]},{"id":"ref-157","page":14,"category":"Injections","salt":"Amikacin injection","brands":["Amikacin","Mikacin","Bikacin"]},{"id":"ref-158","page":14,"category":"Injections","salt":"Tetanus toxoid injection","brands":["TT Injection by Serum Institute","Tetanvac"]},{"id":"ref-159","page":14,"category":"Injections","salt":"Diclofenac injection","brands":["Voveran","Dynapar"]},{"id":"ref-160","page":14,"category":"Injections","salt":"Pantoprazole injection","brands":["Pantodac IV","Pan IV","Pantop"]},{"id":"ref-161","page":14,"category":"Injections","salt":"Ondansetron injection","brands":["Emeset","Ondem","Vomikind"]},{"id":"ref-162","page":14,"category":"Injections","salt":"Pheniramine injection","brands":["Avil"]},{"id":"ref-163","page":14,"category":"Injections","salt":"Dexamethasone injection","brands":["Dexona","Decadron"]},{"id":"ref-164","page":14,"category":"Injections","salt":"Etofylline + Theophylline injection","brands":["Deriphyllin"]},{"id":"ref-165","page":14,"category":"Injections","salt":"Multivitamin injection (composition unspecified)","brands":["Astymin","Neurobion","Polybion"]},{"id":"ref-166","page":15,"category":"Injections","salt":"Dicyclomine injection","brands":["Cyclopam","Dicyclomine Injection IP"]},{"id":"ref-167","page":15,"category":"Injections","salt":"Drotaverine injection","brands":["Drotin","Doverin"]},{"id":"ref-168","page":15,"category":"Injections","salt":"Vitcofol injection (composition not independently verified)","brands":["Vitcofol","Trineurosol HP"]},{"id":"ref-169","page":15,"category":"Injections","salt":"Gentamicin injection","brands":["Gentamicin","Genticyn"]},{"id":"ref-170","page":15,"category":"Injections","salt":"Ceftriaxone injection","brands":["Monocef","Cefaxone"]},{"id":"ref-171","page":15,"category":"Injections","salt":"Tramadol injection","brands":["Tramazac","Doltram","Tramazol"]},{"id":"ref-172","page":15,"category":"Injections","salt":"Ranitidine injection","brands":["Aciloc","Rantac","Zinetac"]},{"id":"ref-173","page":15,"category":"Infusions","salt":"Ciprofloxacin infusion","brands":["Ciplox IV","Cifran IV"]},{"id":"ref-174","page":15,"category":"Infusions","salt":"Metronidazole infusion","brands":["Flagyl IV","Metrogyl IV"]},{"id":"ref-175","page":15,"category":"Infusions","salt":"Ofloxacin infusion","brands":["Oflomac","Zanocin IV"]},{"id":"ref-176","page":15,"category":"Infusions","salt":"Ornidazole injection","brands":["Orni IV","Ornigyl"]},{"id":"ref-177","page":15,"category":"Infusions","salt":"Ringer's Lactate (RL)","brands":[]},{"id":"ref-178","page":15,"category":"Infusions","salt":"Normal Saline (NS 0.9%)","brands":[]},{"id":"ref-179","page":15,"category":"Infusions","salt":"Dextrose + Normal Saline (DNS)","brands":[]},{"id":"ref-180","page":15,"category":"Infusions","salt":"Dextrose 5% (D5%)","brands":[]},{"id":"ref-181","page":15,"category":"Infusions","salt":"Dextrose 25% (D25%)","brands":[]}];
+const $ = id => document.getElementById(id);
 function element(tag, className, textValue) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (textValue !== undefined) node.textContent = textValue;
   return node;
 }
-function describeMismatch(selected, other) {
-  if (JSON.stringify(selected.ingredients) !== JSON.stringify(other.ingredients)) return 'Different ingredient strength or ingredient combination';
-  if (selected.form !== other.form) return 'Different dosage form';
-  if (selected.route !== other.route) return 'Different administration route';
-  if (selected.release !== other.release) return 'Different release mechanism; not interchangeable by default';
-  return 'Not confirmed equivalent';
+const normalize = s => String(s).toLowerCase().normalize('NFKC').replace(/[^a-z0-9%]+/g,' ').trim();
+const compact = s => normalize(s).replace(/ /g,'');
+const entries = catalog.flatMap(g => [g.salt,...g.brands].map((name,i)=>({id:g.id+':'+i,name,group:g,generic:i===0})));
+function matchesFor(query) {
+  const q = normalize(query), cq=compact(query);
+  if(!q) return [];
+  return entries.map(e=>{
+    const n=normalize(e.name), cn=compact(e.name), salt=normalize(e.group.salt);
+    let score=cn===cq?0:cn.startsWith(cq)?1:n.includes(q)||cn.includes(cq)?2:q.split(' ').every(t=>salt.includes(t))?3:99;
+    return {e,score};
+  }).filter(x=>x.score<99).sort((a,b)=>a.score-b.score||a.e.name.localeCompare(b.e.name)||a.e.group.page-b.e.group.page).map(x=>x.e).slice(0,35);
 }
-function refreshChoices() {
-  const q = $('medicine-search').value.trim().toLowerCase();
-  const previous = $('medicine-select').value;
-  const matches = medicines.filter(m => `${m.name} ${ingredientsLabel(m)}`.toLowerCase().includes(q));
-  const select = $('medicine-select');
-  select.replaceChildren();
-  if (!matches.length) {
-    const option = new Option('No matching demo medicines', ''); option.disabled = true; option.selected = true; select.add(option);
-    $('selected-medicine').replaceChildren(element('p', '', 'No matching medicine in this small demo catalog.'));
-    $('comparison-results').replaceChildren(element('p', 'empty-results', 'Try searching paracetamol, cetirizine or metformin.'));
-    $('nonmatching-results').replaceChildren(); $('results-count').textContent = '0 results'; return;
-  }
-  for (const med of matches) select.add(new Option(`${med.name} · ${ingredientsLabel(med)}`, med.id));
-  select.value = matches.find(m => m.id === previous)?.id || matches[0].id;
-  refreshComparison();
+const search=$('medicine-search'), suggestionBox=$('medicine-suggestions'), select=$('medicine-select');
+let shown=[],activeSuggestion=-1;
+function resetResult(message='Search and select a medicine to see reference names.') {
+  $('selected-medicine').replaceChildren(element('p','',message));
+  $('results-count').textContent='Select a medicine';
+  $('comparison-results').replaceChildren();
+  $('nonmatching-results').replaceChildren();
 }
-function refreshComparison() {
-  const selected = medicines.find(m => m.id === $('medicine-select').value);
-  if (!selected) return;
-  const detail = $('selected-medicine'); detail.replaceChildren();
-  detail.append(element('h4', '', selected.name));
-  detail.append(element('p', '', ingredientsLabel(selected)));
-  detail.append(element('p', '', `${selected.form} · ${selected.route} · ${selected.release}-release`));
-  detail.append(element('span', 'small-pill', `${formatINR(selected.packPriceINR)} / ${selected.packUnits} units`));
-  if (selected.regulated.toLowerCase().includes('prescription')) detail.append(element('span', 'small-pill prescription-pill', 'Prescription example · verify rules'));
-  const directions = element('div', 'directions-summary');
-  for (const [label, value] of [
-    ['Route', selected.route === 'oral' ? 'By mouth' : selected.route],
-    ['Dose and timing', 'Follow verified label or clinician instructions']
-  ]) {
-    const row = element('div');
-    row.append(element('span', '', label));
-    row.append(element('strong', '', value));
-    directions.append(row);
+function closeSuggestions(){
+  suggestionBox.hidden=true; search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant');activeSuggestion=-1;
+}
+function paintSuggestions(){
+  suggestionBox.replaceChildren();activeSuggestion=-1;
+  search.removeAttribute('aria-activedescendant');
+  if(!search.value.trim()){closeSuggestions();return;}
+  if(!shown.length){suggestionBox.append(element('p','suggestion-empty','No medicine found in the uploaded reference.'));suggestionBox.hidden=false;search.setAttribute('aria-expanded','true');return;}
+  shown.slice(0,10).forEach((entry,i)=>{
+    const item=element('button','medicine-suggestion');item.type='button';item.id='medicine-option-'+i;item.setAttribute('role','option');item.setAttribute('aria-selected','false');item.tabIndex=-1;
+    item.append(element('strong','',entry.name),element('small','',entry.generic?entry.group.category:entry.group.salt+' · '+entry.group.category));
+    item.addEventListener('mousedown',event=>event.preventDefault());
+    item.addEventListener('click',()=>choose(entry));suggestionBox.append(item);
+  });
+  suggestionBox.hidden=false;search.setAttribute('aria-expanded','true');
+}
+function fillSelect(results,selectedId=''){
+  select.replaceChildren(new Option('Select a medicine',''));
+  results.forEach(e=>select.add(new Option(e.name+' · '+(e.generic?e.group.category:e.group.salt),e.id)));
+  select.value=selectedId;select.disabled=!results.length;
+}
+function refreshChoices(){
+  shown=matchesFor(search.value);fillSelect(shown);resetResult(shown.length?'Select a suggestion or choose from the list.':search.value.trim()?'No medicine found. Try another brand or salt name.':undefined);paintSuggestions();
+}
+function choose(entry){
+  if(!shown.some(e=>e.id===entry.id))shown=[entry,...shown];
+  search.value=entry.name;fillSelect(shown,entry.id);closeSuggestions();renderReference(entry);
+}
+function renderReference(entry){
+  const group=entry.group,detail=$('selected-medicine'),result=$('comparison-results'),other=$('nonmatching-results');
+  detail.replaceChildren(element('h4','',entry.name),element('p','','Source entry: '+group.salt),element('p','',group.category),element('span','small-pill','Unverified reference · PDF p. '+group.page));
+  result.replaceChildren();other.replaceChildren();
+  const controlled=/tramadol|alprazolam/i.test(group.salt);
+  const supervised=controlled||['Injections','Infusions','Pediatric medicines','Antibiotics','Steroids','Eye medicines','Ear medicines'].includes(group.category);
+  const unspecified=/unspecified|not independently verified/i.test(group.salt)||!group.brands.length;
+  const candidates=group.brands.filter(b=>normalize(b)!==normalize(entry.name));
+  const exactStrength=(entry.name.match(/\b(\d+)\s*(?:mg)?$/i)||[])[1];
+  const separate=candidates.filter(b=>{const s=(b.match(/\b(\d+)\s*(?:mg)?$/i)||[])[1];return exactStrength&&s&&exactStrength!==s;});
+  const sameRow=candidates.filter(b=>!separate.includes(b));
+  if(controlled||['Injections','Infusions'].includes(group.category)){
+    $('results-count').textContent='Clinician-managed medicine';
+    result.append(element('p','empty-results','No substitution suggestions for this medicine. Ask the prescribing clinician or pharmacist.'));
+  }else if(unspecified){
+    $('results-count').textContent='Composition or brand information incomplete';
+    result.append(element('p','empty-results','The source does not establish an exact composition match. No alternatives can be confirmed.'));
+    if(candidates.length){
+      const line=element('p','','Other names in this reference entry (not equivalent): '+candidates.join(', '));result.append(line);
+    }
+  }else{
+    $('results-count').textContent=sameRow.length+' reference name'+(sameRow.length===1?'':'s')+' · 0 verified substitutes';
+    result.append(element('p','reference-note','Listed in the same source entry. Confirm every ingredient, strength, dosage form, route and release type on the actual package before switching.'));
+    if(!sameRow.length)result.append(element('p','empty-results','No additional reference brands available.'));
+    sameRow.forEach(name=>{
+      const row=element('div','match-item'),left=element('div'),right=element('div','match-pricing');
+      left.append(element('h4','',name),element('p','','Brand listed in source entry'),element('span','reference-badge','Not verified'));
+      right.append(element('strong','','Price unavailable'));
+      row.append(left,right);result.append(row);
+    });
+    if(separate.length){other.append(element('div','nonmatch-header','DIFFERENT LISTED BRAND STRENGTH'));separate.forEach(name=>other.append(element('p','nonmatch-item',name+' · do not substitute by strength alone.')));}
   }
-  detail.append(directions);
-  const same = medicines.filter(m => m.id !== selected.id && key(m) === key(selected)).sort((a,b)=>unitPrice(a)-unitPrice(b));
-  const related = medicines.filter(m => m.id !== selected.id && m.ingredients.some(i => selected.ingredients.some(j => j.name === i.name)) && key(m) !== key(selected));
-  $('results-count').textContent = same.length ? `${same.length} specification match${same.length === 1 ? '' : 'es'} found` : 'No exact-specification matches in this demo';
-  const result = $('comparison-results'); result.replaceChildren();
-  if (!same.length) result.append(element('p', 'empty-results', 'No matching-specification product in the demo catalog. Do not assume other strengths or release types can be substituted.'));
-  for (const med of same) {
-    const row = element('div', 'match-item'); const left = element('div'); const right = element('div', 'match-pricing');
-    left.append(element('h4', '', med.name)); left.append(element('p', '', `${ingredientsLabel(med)} · ${med.packUnits} units / pack`)); left.append(element('span', 'match-badge', 'Identical listed specifications'));
-    right.append(element('strong', '', formatINR(med.packPriceINR)));
-    right.append(element('small', '', `per pack · ${formatINR(unitPrice(med))} per unit`));
-    const diff = ((unitPrice(selected) - unitPrice(med)) / unitPrice(selected)) * 100;
-    right.append(element('div', diff > 0 ? 'savings-text' : 'notice-warning', diff > 0 ? `${diff.toFixed(1)}% lower demo unit price` : diff < 0 ? `${Math.abs(diff).toFixed(1)}% higher demo unit price` : 'Same demo unit price'));
-    row.append(left,right);result.append(row);
-  }
-  const otherResults = $('nonmatching-results'); otherResults.replaceChildren();
-  if (related.length) {
-    otherResults.append(element('div', 'nonmatch-header', 'SIMILAR INGREDIENT, NOT A DIRECT MATCH'));
-    related.forEach(m => otherResults.append(element('div', 'nonmatch-item', `${m.name}: ${describeMismatch(selected, m)}.`)));
+  if(supervised)other.append(element('p','reference-note','Professional review is essential; do not start, switch or adjust this medicine on your own.'));
+  const duplicates=entries.filter(e=>e.id!==entry.id&&normalize(e.name)===normalize(entry.name)&&e.group.id!==group.id);
+  if(duplicates.length){
+    other.append(element('div','nonmatch-header','SAME NAME IN OTHER SOURCE ENTRIES'));
+    duplicates.forEach(e=>other.append(element('p','nonmatch-item',e.group.salt+' · '+e.group.category+' (not a direct match)')));
   }
 }
-$('medicine-search').addEventListener('input', refreshChoices);
-$('medicine-select').addEventListener('change', refreshComparison);
-refreshChoices();
+search.addEventListener('input',refreshChoices);
+search.addEventListener('focus',()=>{if(search.value.trim()){shown=matchesFor(search.value);paintSuggestions();}});
+search.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){closeSuggestions();return;}
+  const buttons=[...suggestionBox.querySelectorAll('[role="option"]')];
+  if(!buttons.length||suggestionBox.hidden)return;
+  if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+    event.preventDefault();activeSuggestion=(activeSuggestion+(event.key==='ArrowDown'?1:buttons.length-1)+buttons.length)%buttons.length;
+    buttons.forEach((b,i)=>b.setAttribute('aria-selected',String(i===activeSuggestion)));
+    search.setAttribute('aria-activedescendant',buttons[activeSuggestion].id);buttons[activeSuggestion].scrollIntoView({block:'nearest'});
+  }else if(event.key==='Enter'&&activeSuggestion>=0){event.preventDefault();choose(shown[activeSuggestion]);}
+});
+select.addEventListener('change',()=>{const e=entries.find(x=>x.id===select.value);if(e)choose(e);else resetResult();});
+document.addEventListener('click',event=>{if(!event.target.closest('.medicine-search-area'))closeSuggestions();});
+fillSelect([]);resetResult();
 
 /** Symptom information, not diagnosis or a prescribing engine. */
 const urgentWords = /\b(chest pain|crushing chest|shortness of breath|can't breathe|cannot breathe|difficulty breathing|blue lips|stroke|one.sided weakness|severe allergic|anaphylaxis|seizure|fainted|unconscious|suicidal|self.harm|confusion|blood in vomit|coughing blood|worst headache|severe dehydration)\b/i;
