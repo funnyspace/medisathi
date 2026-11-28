@@ -307,8 +307,9 @@ function renderReference(entry){
   const supervised=controlled||['Injections','Infusions','Pediatric medicines','Antibiotics','Steroids','Eye medicines','Ear medicines'].includes(group.category);
   const unspecified=/unspecified|not independently verified/i.test(group.salt)||!group.brands.length;
   const candidates=group.brands.filter(b=>normalize(b)!==normalize(entry.name));
-  const exactStrength=(entry.name.match(/\b(\d+)\s*(?:mg)?$/i)||[])[1];
-  const separate=candidates.filter(b=>{const s=(b.match(/\b(\d+)\s*(?:mg)?$/i)||[])[1];return exactStrength&&s&&exactStrength!==s;});
+  const explicitStrength = name => (name.match(/(?:\s|^)(\d+)\s*(?:mg)?$/i)||[])[1];
+  const exactStrength=entry.generic?undefined:explicitStrength(entry.name);
+  const separate=candidates.filter(b=>{const s=explicitStrength(b);return exactStrength&&s&&exactStrength!==s;});
   const sameRow=candidates.filter(b=>!separate.includes(b));
   if(controlled||['Injections','Infusions'].includes(group.category)){
     $('results-count').textContent='Clinician-managed medicine';
@@ -345,7 +346,7 @@ search.addEventListener('keydown',event=>{
   const buttons=[...suggestionBox.querySelectorAll('[role="option"]')];
   if(!buttons.length||suggestionBox.hidden)return;
   if(event.key==='ArrowDown'||event.key==='ArrowUp'){
-    event.preventDefault();activeSuggestion=(activeSuggestion+(event.key==='ArrowDown'?1:buttons.length-1)+buttons.length)%buttons.length;
+    event.preventDefault();activeSuggestion=activeSuggestion<0?(event.key==='ArrowDown'?0:buttons.length-1):(activeSuggestion+(event.key==='ArrowDown'?1:buttons.length-1))%buttons.length;
     buttons.forEach((b,i)=>b.setAttribute('aria-selected',String(i===activeSuggestion)));
     search.setAttribute('aria-activedescendant',buttons[activeSuggestion].id);buttons[activeSuggestion].scrollIntoView({block:'nearest'});
   }else if(event.key==='Enter'&&activeSuggestion>=0){event.preventDefault();choose(shown[activeSuggestion]);}
