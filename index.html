@@ -160,6 +160,19 @@ fieldset { min-inline-size:0 }
   .guidance-panel { min-height:140px; }
 }
 .medicine-search-area{position:relative;min-width:0}.medicine-search-area .search-input-wrap{margin-bottom:16px}.medicine-suggestions{position:absolute;z-index:30;inset-inline:0;top:100%;margin-top:-12px;max-height:min(340px,40vh);overflow:auto;background:white;border:1px solid #cadbd6;border-radius:10px;box-shadow:0 12px 32px #102d4322}.medicine-suggestions[hidden]{display:none!important}.medicine-suggestion{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;padding:12px 14px;text-align:left;background:white;border:0;border-bottom:1px solid #e8eef1;cursor:pointer;color:var(--navy);font:inherit;min-height:48px;overflow-wrap:anywhere}.medicine-suggestion:hover,.medicine-suggestion[aria-selected=true]{background:#e9f6f0}.medicine-suggestion strong{font-size:14px}.medicine-suggestion small{font-size:12px;color:#52677b}.suggestion-empty{padding:12px;font-size:13px;color:#52677b}.reference-note{font-size:12px;color:#52677b;line-height:1.55}.reference-badge{font-size:11px;background:#fff4de;color:#79541c;padding:4px 7px;display:inline-block;border-radius:5px;margin-top:6px}.match-pricing strong{font-size:13px}.official-source{overflow-wrap:anywhere}
+
+/* Home redesign: symmetric navigation, patient-oriented introduction and feature cards. */
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding-inline:clamp(20px,3vw,48px)}
+.topbar .brand{justify-self:start}.topbar nav{justify-self:center;gap:clamp(2px,.65vw,10px)}.signin-link{justify-self:end;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid #c1d9d1;border-radius:10px;background:#fff;color:#137b67;font-weight:750;font-size:14px;white-space:nowrap;transition:background .15s}.signin-link svg{width:18px;height:18px}.signin-link:hover,.signin-link[aria-current="page"]{background:#e5f5ed;border-color:#91c6b5}
+.home-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:center;justify-items:stretch;text-align:left;gap:clamp(28px,4vw,64px);padding:clamp(48px,6vw,88px) clamp(24px,5vw,76px);background:linear-gradient(115deg,#f1f8f5,#f7fafb 58%,#e9f4f1)}
+.home-hero .hero-copy{max-width:650px}.home-kicker{display:inline-flex;align-items:center;gap:8px;color:#137b67;font-size:10px;letter-spacing:1.35px;font-weight:800;line-height:1.4}.home-kicker>span{width:8px;height:8px;border-radius:50%;background:#25a581;flex:none}.home-hero h1{font-size:clamp(37px,4.2vw,62px);line-height:1.11;letter-spacing:-2px;margin:20px 0 18px}.home-hero .home-intro{font-size:17px;line-height:1.7;margin-inline:0;max-width:510px;color:#52677b}.home-hero .hero-actions{justify-content:flex-start;margin-top:26px;gap:10px}.home-stats{display:flex;gap:28px;margin-top:30px;align-items:center}.home-stats>div{display:grid;gap:0}.home-stats>div+div{border-left:1px solid #cddfd9;padding-left:28px}.home-stats strong{font-size:27px;line-height:1.25;letter-spacing:-.8px;color:#137b67}.home-stats small{font-size:12px;color:#52677b}.home-hero .hero-disclaimer{font-size:12px;color:#52677b;margin:23px 0 0;max-width:490px}
+.home-features{min-width:0}.features-heading{margin-bottom:16px}.features-kicker{font-size:10px;font-weight:800;letter-spacing:1.6px;color:#137b67}.features-heading h2{font-size:clamp(23px,2vw,29px);line-height:1.2;letter-spacing:-.7px;margin:4px 0 0;color:var(--navy)}.home-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.home-feature-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:20px 18px 17px;background:#fff;border:1px solid #dce9e4;border-radius:16px;box-shadow:0 5px 22px #132d4b07;transition:transform .18s,box-shadow .18s,border-color .18s}.home-feature-card:hover{transform:translateY(-3px);border-color:#a4cfc0;box-shadow:0 12px 24px #132d4b12}.feature-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:12px}.feature-icon svg{width:25px;height:25px}.feature-icon.mint{background:#e6f5ed;color:#137b67}.feature-icon.blue{background:#e9f0fa;color:#396caa}.feature-icon.peach{background:#fdf1e5;color:#a86b2f}.feature-icon.lavender{background:#f1ebfa;color:#7454a2}.home-feature-card h3{font-size:16px;letter-spacing:-.2px;color:var(--navy);margin:14px 0 5px;line-height:1.3}.home-feature-card p{font-size:12.5px;line-height:1.55;color:#52677b;margin:0 0 14px;overflow-wrap:anywhere}.feature-action{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:750;color:#137b67;margin-top:auto}.feature-action>span{font-size:17px;line-height:1}
+.signin-section{background:#f1f8f5;min-height:55vh;display:grid;place-items:center}.signin-panel{width:min(100%,420px);padding:32px 26px;text-align:center;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.signin-icon{width:54px;height:54px;border-radius:16px;background:var(--mint);color:var(--green);display:grid;place-items:center;margin:auto}.signin-icon svg{width:28px;height:28px}.signin-panel h2{margin:16px 0 8px;color:var(--navy);font-size:24px}.signin-panel p{font-size:14px;color:#52677b}.signin-panel .btn{margin-top:12px}.signin-panel .signin-note{font-size:12px;margin-bottom:0}
+@media(min-width:901px) and (max-width:1080px){.topbar{padding-inline:20px;gap:7px}.topbar nav a{font-size:12px;padding-inline:8px}.topbar .brand{font-size:22px}.signin-link{padding-inline:12px}.home-hero{gap:24px;padding-inline:30px}.home-feature-card{padding:16px 13px}.home-hero h1{font-size:43px}}
+@media(max-width:900px){.topbar{grid-template-columns:minmax(0,1fr) auto;padding:14px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left))}.topbar nav{display:none}.signin-link{padding:8px 13px;min-height:44px}.home-hero{grid-template-columns:1fr;gap:30px;padding:36px 20px 34px}.home-hero .hero-copy{max-width:650px}.home-hero h1{font-size:clamp(34px,6vw,51px);letter-spacing:-1.4px}.home-hero .home-intro{font-size:15px}.home-stats{margin-top:23px}.home-card-grid{gap:12px}.home-feature-card{padding:17px 15px}.features-heading{margin-bottom:12px}}
+@media(max-width:520px){.home-hero{padding:30px 16px;gap:27px}.home-kicker{font-size:9px;letter-spacing:.9px}.home-hero .hero-actions{display:grid;grid-template-columns:1fr}.home-hero h1{font-size:35px}.home-card-grid{grid-template-columns:1fr}.home-feature-card{padding:16px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:13px;align-items:start}.home-feature-card .feature-icon{grid-row:1/4;width:44px;height:44px}.home-feature-card h3{margin:0 0 4px}.home-feature-card p{margin:0 0 8px}.feature-action{grid-column:2}.home-stats{gap:18px}.home-stats>div+div{padding-left:18px}.home-stats strong{font-size:24px}.signin-link{font-size:13px;padding-inline:10px}.signin-link svg{width:16px;height:16px}}
+@media(max-width:350px){.home-hero h1{font-size:31px}.topbar .brand{font-size:21px}.topbar .brand-icon{width:34px;height:34px}.signin-link{gap:5px;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.home-feature-card,.signin-link{transition:none}.home-feature-card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -173,20 +186,30 @@ fieldset { min-inline-size:0 }
         <a href="#symptoms">Symptom guide</a>
         <a href="#how-it-works">How it works</a>
       </nav>
+      <a class="signin-link" href="#signin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>Sign In</span></a>
     </header>
 
     <main id="top" tabindex="-1">
       <div id="home" data-page>
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero home-hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title">Compare medicines.<br/><span>Understand your symptoms.</span></h1>
-          <p>Compare prices for matching medicine specifications and get non-emergency symptom guidance.</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="#compare">Compare a medicine <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="#symptoms">Describe symptoms</a></div>
-          <p class="hero-disclaimer">Reference catalog only. Brand formulations and prices are not verified.</p>
+          <span class="home-kicker"><span></span> YOUR MEDICINE INFORMATION COMPANION</span>
+          <h1 id="hero-title">Smarter choices.<br/><span>Better-informed care.</span></h1>
+          <p class="home-intro">Find medicine information, explore other brand names and understand non-emergency symptoms, all in one place.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#compare">Find &amp; compare medicines <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="#symptoms">Check symptoms</a></div>
+          <div class="home-stats" aria-label="Reference catalog size"><div><strong>181</strong><small>Reference entries</small></div><div><strong>452</strong><small>Unique brand names</small></div></div>
+          <p class="hero-disclaimer">Reference catalog only. Formulations and prices are not verified. Not for emergencies or prescribing.</p>
+        </div>
+        <div class="home-features" aria-labelledby="features-title">
+          <div class="features-heading"><div><span class="features-kicker">EXPLORE MEDISATHI</span><h2 id="features-title">How can we help you?</h2></div></div>
+          <div class="home-card-grid">
+            <a href="#compare" class="home-feature-card"><span class="feature-icon mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10.5h5"/></svg></span><h3>Medicine finder</h3><p>Search by brand or salt with instant name suggestions.</p><span class="feature-action">Find a medicine <span aria-hidden="true">→</span></span></a>
+            <a href="#compare" class="home-feature-card"><span class="feature-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h10M8 8h10M8 3c7 0 7 10 0 10h-2l10 8"/></svg></span><h3>Compare brands</h3><p>Explore listed compositions and reference brands. Check official price information.</p><span class="feature-action">Compare medicines <span aria-hidden="true">→</span></span></a>
+            <a href="#symptoms" class="home-feature-card"><span class="feature-icon peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/><path d="M21 7v-1a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v1M3 17v1a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-1"/></svg></span><h3>Symptom guide</h3><p>Explore general self-care and when to seek medical help.</p><span class="feature-action">Describe symptoms <span aria-hidden="true">→</span></span></a>
+            <a href="#how-it-works" class="home-feature-card"><span class="feature-icon lavender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><h3>Safer medicine use</h3><p>Learn what to verify before switching medicines or changing treatment.</p><span class="feature-action">Learn more <span aria-hidden="true">→</span></span></a>
+          </div>
         </div>
       </section>
-
-
       </div>
 
       <section id="compare" data-page hidden class="section feature-section" aria-labelledby="compare-title">
@@ -227,6 +250,15 @@ fieldset { min-inline-size:0 }
       </section>
 
       <section id="how-it-works" data-page hidden class="section about-section" aria-labelledby="how-title"><div class="section-intro"><div><h2 id="how-title">How it works</h2></div></div><div class="info-grid"><article><h3>Compare prices</h3><p>Search brand names and salt names. The uploaded reference lists common brand names; exact product specifications and prices require verification.</p></article><article><h3>Check symptoms</h3><p>Get general information and seek urgent medical help for emergency symptoms.</p></article><article><h3>Use medicines safely</h3><p>Confirm substitutions with your pharmacist or prescriber. Follow verified label or clinician instructions for dose, timing and route.</p></article></div></section>
+      <section id="signin" data-page hidden class="section signin-section" aria-labelledby="signin-title">
+        <div class="signin-panel">
+          <div class="signin-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div>
+          <h2 id="signin-title">Sign in to MediSathi</h2>
+          <p>Patient accounts are not available yet. You can continue using the medicine reference and symptom guide without signing in.</p>
+          <a class="btn btn-primary btn-wide" href="#home">Continue as guest <span aria-hidden="true">→</span></a>
+          <p class="signin-note">Account authentication is not connected. No login credentials are collected.</p>
+        </div>
+      </section>
     </main>
     <footer><div><b>MediSathi</b> <span>· Demo only. Not a medical service.</span></div></footer>
   </div>
@@ -411,8 +443,8 @@ $('symptom-form').addEventListener('submit', renderGuidance);
 // Page navigation: render only the selected view and preserve form state.
 const pages = Array.from(document.querySelectorAll('[data-page]'));
 const pageIds = new Set(pages.map(page => page.id));
-const navLinks = Array.from(document.querySelectorAll('.topbar nav a, .mobile-nav a'));
-const pageTitles = {home:'Home', compare:'Compare medicines', symptoms:'Symptom guide', 'how-it-works':'How it works'};
+const navLinks = Array.from(document.querySelectorAll('.topbar nav a, .signin-link, .mobile-nav a'));
+const pageTitles = {home:'Home', compare:'Compare medicines', symptoms:'Symptom guide', 'how-it-works':'How it works',signin:'Sign In'};
 let activePage = null;
 function showPage(id, {focus = false, scroll = true} = {}) {
   const pageId = pageIds.has(id) ? id : 'home';
