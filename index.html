@@ -186,6 +186,10 @@ fieldset { min-inline-size:0 }
 .catalog-suggestion{padding:12px 11px;grid-template-columns:minmax(0,1fr) minmax(80px,100px);gap:9px}.catalog-suggestion .catalog-composition{font-weight:650;color:#31596a}.catalog-suggestion .catalog-brand{font-size:11px}.catalog-suggestion .catalog-category{font-size:10px}.medicine-info{margin-top:18px;padding:18px 16px;border:1px solid #dce9e4;border-radius:14px;background:white}.medicine-info>h3{font-size:19px;color:var(--navy);margin:0 0 12px}.medicine-info .info-subtitle{font-weight:750;color:#137b67;font-size:14px;margin:0 0 7px}.medicine-info .info-context,.medicine-info .info-placeholder{font-size:12px;line-height:1.55;color:#52677b;margin:8px 0}.info-field{border-top:1px solid var(--line);padding:12px 0 9px}.info-field h4{font-size:13px;color:var(--navy);margin:0 0 5px}.info-field p{font-size:13px;color:#52677b;line-height:1.6;margin:0}.info-warning{background:#fff8ec;border:1px solid #f0dfbc;border-radius:9px;padding:11px;margin-top:6px}.info-warning h4{color:#79541c}.info-sources{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:#52677b}.info-sources strong{display:block;color:var(--navy)}.info-sources p{margin:7px 0;font-size:11px;line-height:1.45}.compare-layout{align-items:start}.medicine-info h4,.medicine-info p{overflow-wrap:anywhere}
 @media(max-width:520px){.medicine-info{padding:15px 12px}.medicine-info>h3{font-size:17px}.catalog-suggestion{grid-template-columns:minmax(0,1fr) minmax(72px,90px)}}
 .catalog-suggestion .catalog-category{font-size:11px;line-height:1.5;color:#52677b}.catalog-suggestion .catalog-composition{overflow-wrap:anywhere}.catalog-suggestion .catalog-name{overflow-wrap:anywhere}.medicine-suggestions{max-height:min(440px,55vh)}
+
+/* Multi-symptom guide, responsive patient-friendly controls. */
+.symptom-emergency{border:1px solid #edc9c0;background:#fff5f1;color:#87412d;padding:13px 16px;border-radius:11px;margin:0 0 20px;font-size:13px;line-height:1.6}.symptom-emergency a{color:inherit;text-decoration:underline;font-weight:800}.symptom-v2{align-items:start}.step-label{display:block;font-size:11px;color:#137b67;font-weight:800;letter-spacing:1.1px;margin:18px 0 12px}.symptom-form>.step-label:first-child{margin-top:0}.symptom-help,.optional-label{font-size:12px;color:#52677b;font-weight:400;line-height:1.5}.symptom-help{margin:4px 0 10px}.symptom-search-wrap{display:flex;gap:8px;align-items:stretch}.symptom-search-wrap input,.symptom-form input[type=number]{min-width:0;width:100%;border:1px solid #d3dfdc;border-radius:9px;padding:12px;background:white;color:#132d4b;font:inherit;font-size:16px;min-height:46px}.symptom-search-wrap button{border:0;border-radius:9px;background:#137b67;color:#fff;padding:0 15px;font-weight:750;white-space:nowrap;min-height:44px}.symptom-picked{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 14px}.symptom-picked .symptom-help{flex-basis:100%;margin:0}.selected-symptom{border:1px solid #9bcdbb;background:#dff3e9;color:#12634f;border-radius:20px;min-height:36px;padding:6px 11px;font-weight:700;font-size:12px}.symptom-filter{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}.symptom-filter label{margin:0!important}.symptom-filter select{width:auto;max-width:65%;margin:0;font-size:13px}.symptom-list{max-height:190px;overflow:auto;overscroll-behavior:contain;padding:4px 2px 6px;align-content:start}.symptom-list .symptom-option{min-height:38px;padding:8px 12px;font-size:12px}.symptom-list .is-added{background:#d7eee3;border-color:#80bba7}.symptom-v2 .symptom-form textarea{min-height:90px}.symptom-v2 .form-two{margin-top:12px;gap:12px}.symptom-v2 .alert-fieldset{margin-top:16px}.safety-options{display:flex;flex-wrap:wrap;gap:16px}.safety-options .checkbox-line{margin:0;align-items:center;min-height:44px}.safety-options input{width:19px;height:19px;accent-color:#137b67}.symptom-error{color:#a33a25;font-size:13px;margin:10px 0}.symptom-reset{background:transparent;border:0;color:#137b67;font-weight:700;width:100%;min-height:44px;margin-top:6px}.guidance-intro{padding:4px 0}.guidance-intro .step-label{margin-top:0}.guidance-intro h3{font-size:24px;color:#132d4b;margin:8px 0}.guidance-intro p{color:#52677b;font-size:14px;line-height:1.6}.guidance-preview{background:#f1f7f4;padding:16px;border-radius:12px;margin:20px 0;color:#132d4b}.guidance-preview p{margin:8px 0;font-size:13px}.symptom-v2 .guidance-panel{min-height:0;display:block}.symptom-v2 .guidance-result .btn{margin:12px 0}.symptom-v2 .guidance-result p{overflow-wrap:anywhere}
+@media(max-width:520px){.symptom-list{max-height:220px}.symptom-list .symptom-option,.selected-symptom{min-height:44px}.symptom-filter select{max-width:60%;font-size:12px}.symptom-v2 .form-two{grid-template-columns:1fr}.symptom-emergency{padding:12px}.guidance-intro h3{font-size:21px}}
 </style>
 </head>
 <body>
@@ -240,26 +244,33 @@ fieldset { min-inline-size:0 }
       </section>
 
       <section id="symptoms" data-page hidden class="section symptom-section" aria-labelledby="symptom-title">
-        <div class="section-intro"><div><h2 id="symptom-title">Symptom guide</h2><p>Non-emergency information only. This is not a diagnosis or prescription.</p></div></div>
-        <div class="symptom-layout">
-          <form id="symptom-form" class="symptom-form">
-            <label for="symptom-description">Describe your symptoms</label>
-            <div class="symptom-examples" id="symptom-examples" aria-label="Example symptoms">
-              <button type="button" data-example="I have a mild headache since this morning.">Headache</button>
-              <button type="button" data-example="I have a runny nose, sneezing and a mild cough.">Cold &amp; cough</button>
-              <button type="button" data-example="I have a fever and chills since yesterday.">Fever</button>
-              <button type="button" data-example="I have mild heartburn after eating.">Heartburn</button>
-            </div>
-            <textarea id="symptom-description" rows="5" placeholder="For example: I have a mild headache and a runny nose since yesterday" required maxlength="800"></textarea>
-            <div class="form-two"><div><label for="age-group">Age group</label><select id="age-group" required><option value="">Select</option><option value="adult">Adult (18-64)</option><option value="child">Under 18</option><option value="older">65 or older</option></select></div><div><label for="duration">Duration</label><select id="duration" required><option value="">Select</option><option value="today">Today</option><option value="few">1-3 days</option><option value="long">More than 3 days</option></select></div></div>
-            <label class="checkbox-line"><input id="higher-risk" type="checkbox" /> <span>Pregnant, possibly pregnant, or have a significant medical condition / take regular prescription medicines</span></label>
-            <fieldset class="alert-fieldset"><legend>Do any of these apply?</legend><label class="checkbox-line"><input id="red-flag" type="checkbox" /> <span>Chest pain, severe breathing trouble, stroke-like symptoms, severe allergic reaction, severe confusion, fainting, or other urgent concern</span></label></fieldset>
-            <button class="btn btn-primary btn-wide" type="submit">Get guidance <span aria-hidden="true">→</span></button>
-            <p class="form-note">Your answers stay in this browser. Not for emergencies.</p>
-          </form>
-          <div class="guidance-panel" aria-live="polite" id="guidance-output" tabindex="-1"><div class="empty-state"><h3>Your guidance</h3><p>Complete the form to see self-care information and when to seek help.</p></div></div>
-        </div>
-      </section>
+<div class="section-intro"><div><h2 id="symptom-title">Symptom guide</h2><p>Tell us how you feel. Get general health information and understand when to seek care.</p></div></div>
+<div class="symptom-emergency"><strong>Need urgent help?</strong> Chest pain, breathing difficulty, stroke-like symptoms or another emergency? Do not wait for this guide. In India, <a href="tel:112">call 112</a>.</div>
+<div class="symptom-layout symptom-v2">
+<form id="symptom-form" class="symptom-form" novalidate>
+<div class="step-label">01 · SELECT SYMPTOMS</div>
+<label for="symptom-search">What symptoms are you experiencing?</label>
+<p class="symptom-help">Search or tap + to add more than one symptom.</p>
+<div class="symptom-search-wrap"><input id="symptom-search" type="search" autocomplete="off" placeholder="Search symptoms, e.g. headache" aria-label="Search symptom names"><button id="add-custom-symptom" type="button" aria-label="Add typed symptom">+ Add</button></div>
+<div id="symptom-picked" class="symptom-picked" aria-label="Selected symptoms" aria-live="polite"></div>
+<div class="symptom-filter"><label for="symptom-category">Suggestions</label><select id="symptom-category" aria-label="Filter symptom category"><option value="">All categories</option><option>General</option><option>Respiratory</option><option>Digestive</option><option>Skin & allergy</option><option>Muscles & joints</option><option>Ear, nose & eyes</option><option>Urinary</option><option>Urgent warning signs</option></select></div>
+<div class="symptom-examples symptom-list" id="symptom-examples" aria-label="Suggested symptoms"></div>
+<label for="symptom-description">Additional details <span class="optional-label">(optional)</span></label>
+<textarea id="symptom-description" rows="3" maxlength="800" placeholder="When did it start? Where does it hurt? Anything that makes it better or worse?"></textarea>
+<div class="step-label">02 · ABOUT YOUR SYMPTOMS</div>
+<div class="form-two"><div><label for="age-group">Age group</label><select id="age-group" required><option value="">Select age group</option><option value="infant">Under 3 months</option><option value="child">3 months to 17 years</option><option value="adult">18–64 years</option><option value="older">65 or older</option></select></div><div><label for="duration">Duration</label><select id="duration" required><option value="">Select duration</option><option value="today">Less than 24 hours</option><option value="few">1–3 days</option><option value="long">4–7 days</option><option value="longer">More than a week</option></select></div></div>
+<div class="form-two"><div><label for="symptom-severity">Severity</label><select id="symptom-severity" required><option value="">Select severity</option><option value="mild">Mild</option><option value="moderate">Moderate</option><option value="severe">Severe</option></select></div><div><label for="symptom-trend">How is it changing?</label><select id="symptom-trend" required><option value="">Select progress</option><option value="better">Improving</option><option value="same">Unchanged</option><option value="worse">Getting worse</option><option value="unsure">Not sure</option></select></div></div>
+<label for="symptom-temp">Measured temperature in °C <span class="optional-label">(optional)</span></label><input id="symptom-temp" type="number" inputmode="decimal" min="30" max="45" step="0.1" placeholder="e.g. 38.2">
+<div class="step-label">03 · SAFETY CHECK</div>
+<label for="risk-status">Pregnant, significant health condition, weakened immunity or regular prescription medicines?</label><select id="risk-status" required><option value="">Select an answer</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select>
+<fieldset class="alert-fieldset"><legend>Any urgent warning signs?</legend><p class="symptom-help">Chest pain, breathing trouble, stroke-like symptoms, severe allergic reaction, severe confusion, fainting, severe bleeding or another urgent concern.</p><div class="safety-options"><label class="checkbox-line"><input name="urgent-status" type="radio" value="yes" required><span>Yes</span></label><label class="checkbox-line"><input name="urgent-status" type="radio" value="no" required><span>No</span></label><label class="checkbox-line"><input name="urgent-status" type="radio" value="unsure" required><span>Not sure</span></label></div></fieldset>
+<p id="symptom-error" role="alert" class="symptom-error" hidden></p>
+<button class="btn btn-primary btn-wide" type="submit">Get guidance <span aria-hidden="true">→</span></button>
+<button type="button" class="symptom-reset" id="reset-symptoms">Clear all</button>
+<p class="form-note">Private: answers stay in this browser. Not a diagnostic or emergency assessment.</p>
+</form>
+<div class="guidance-panel" aria-live="polite" id="guidance-output" tabindex="-1"><div class="guidance-intro"><span class="step-label">YOUR GUIDANCE</span><h3>Understand your next steps</h3><p>Complete your symptom details to receive general information about selected symptoms.</p><div class="guidance-preview"><b>What you will receive</b><p>✓ Summary of your selected symptoms</p><p>✓ General self-care information</p><p>✓ When to consult a healthcare professional</p><p>✓ Important medicine safety precautions</p></div><p class="form-note">This tool does not identify a disease or select medicines, doses or treatment.</p></div></div>
+</div></section>
 
       <section id="how-it-works" data-page hidden class="section about-section" aria-labelledby="how-title"><div class="section-intro"><div><h2 id="how-title">How it works</h2></div></div><div class="info-grid"><article><h3>Compare prices</h3><p>Search brand names and salt names. The uploaded reference lists common brand names; exact product specifications and prices require verification.</p></article><article><h3>Check symptoms</h3><p>Get general information and seek urgent medical help for emergency symptoms.</p></article><article><h3>Use medicines safely</h3><p>Confirm substitutions with your pharmacist or prescriber. Follow verified label or clinician instructions for dose, timing and route.</p></article></div></section>
       <section id="signin" data-page hidden class="section signin-section" aria-labelledby="signin-title">
@@ -523,58 +534,100 @@ select.addEventListener('change',()=>{const e=entries.find(x=>x.id===select.valu
 document.addEventListener('click',event=>{if(!event.target.closest('.medicine-search-area'))closeSuggestions();});
 shown=matchesFor('');fillSelect(shown);resetResult();
 
-/** Symptom information, not diagnosis or a prescribing engine. */
-const urgentWords = /\b(chest pain|crushing chest|shortness of breath|can't breathe|cannot breathe|difficulty breathing|blue lips|stroke|one.sided weakness|severe allergic|anaphylaxis|seizure|fainted|unconscious|suicidal|self.harm|confusion|blood in vomit|coughing blood|worst headache|severe dehydration)\b/i;
+/** Multi-symptom educational guide. Not clinically validated triage. */
+const symptomGroups={"General":["Fever","Chills","Headache","Body aches","Fatigue","Dizziness","Loss of appetite","Weakness"],"Respiratory":["Cough","Runny nose","Blocked nose","Sneezing","Sore throat","Hoarseness"],"Digestive":["Heartburn","Indigestion","Nausea","Vomiting","Diarrhoea","Constipation","Bloating","Abdominal pain"],"Skin & allergy":["Itching","Skin rash","Hives","Dry skin"],"Muscles & joints":["Back pain","Neck pain","Joint pain","Muscle pain"],"Ear, nose & eyes":["Earache","Blocked ear","Watery eyes","Red eyes","Eye pain"],"Urinary":["Burning urination","Frequent urination","Urgent urination"],"Urgent warning signs":["Chest pain","Difficulty breathing","Fainting","Sudden weakness on one side","Seizure","Vomiting blood","Severe abdominal pain","Sudden severe headache"]};
+const symptomNames=Object.values(symptomGroups).flat();
+const selectedSymptoms=new Set();
+const urgentWords=/\b(chest pain|crushing chest|shortness of breath|can't breathe|cannot breathe|difficulty breathing|breathing trouble|blue lips|stroke|one.sided weakness|weakness on one side|sudden weakness|severe allergic|anaphylaxis|seizure|fainted|fainting|unconscious|suicidal|self.harm|confusion|blood in vomit|vomiting blood|vomit blood|coughing blood|worst headache|sudden severe headache|severe abdominal pain|severe stomach pain|severe dehydration|severe bleeding|unable to swallow|stiff neck)\b/i;
 const topics = [
   { test: /\b(headache|head pain)\b/i, title: 'Headache symptoms', common: 'Many headaches have non-serious causes, but the pattern, severity, associated symptoms and medical history matter.', care: ['Rest in a quiet place and drink water if able.', 'Consider whether sleep, meals, stress or screen strain could be contributing.', 'Discuss suitable symptom relief with a pharmacist if appropriate.'], review: 'Seek clinical assessment for a new, persistent, worsening or unusual headache, especially with fever, vomiting, neurologic symptoms or recent injury.' },
-  { test: /\b(cough|cold|runny nose|sore throat|congestion|sneez)\b/i, title: 'Respiratory / cold-like symptoms', common: 'A cold, allergies and other respiratory illnesses can share symptoms. The description alone cannot identify the cause.', care: ['Rest and keep hydrated.', 'Consider saline nasal rinse or other non-drug comfort measures as appropriate.', 'Avoid starting antibiotics without a clinician prescribing them.'], review: 'Seek medical assessment if symptoms worsen, breathing becomes difficult, fever persists, or you have important medical conditions.' },
+  { test: /\b(cough|cold|runny nose|sore throat|congestion|blocked nose|sneez\w*|hoarseness)\b/i, title: 'Respiratory / cold-like symptoms', common: 'A cold, allergies and other respiratory illnesses can share symptoms. The description alone cannot identify the cause.', care: ['Rest and keep hydrated.', 'Consider saline nasal rinse or other non-drug comfort measures as appropriate.', 'Avoid starting antibiotics without a clinician prescribing them.'], review: 'Seek medical assessment if symptoms worsen, breathing becomes difficult, fever persists, or you have important medical conditions.' },
   { test: /\b(acidity|heartburn|indigestion|reflux)\b/i, title: 'Heartburn / indigestion symptoms', common: 'Mild reflux can cause burning discomfort, but similar symptoms may have different causes.', care: ['Try smaller meals and avoid lying down immediately after eating.', 'Notice whether specific foods or drinks trigger symptoms.', 'Discuss medicines and interactions with a pharmacist if discomfort persists.'], review: 'Seek an assessment for persistent or recurring symptoms, trouble swallowing, vomiting, unintentional weight loss, or uncertainty about chest discomfort.' },
   { test: /\b(fever|temperature|chills)\b/i, title: 'Fever / chills symptoms', common: 'Fever can accompany many illnesses. Age, temperature, duration and other symptoms affect its significance.', care: ['Rest and drink fluids if you can.', 'If available, check and record your temperature.', 'Consult a pharmacist or clinician about any medicine and its approved directions.'], review: 'Get medical assessment for persistent fever, worsening illness, dehydration or special-risk conditions.' },
 ];
 
-function addParagraph(parent, content) { parent.append(element('p', '', content)); }
-function guideBox(parent, heading, paragraphs, alert = false) {
-  const box = element('div', alert ? 'guide-box alert' : 'guide-box');
-  box.append(element('h4', '', heading));
-  for (const p of paragraphs) addParagraph(box, p);
-  parent.append(box);
+topics.push(
+{test:/\b(diarrh\w*|vomit\w*|nausea)\b/i,title:'Digestive symptoms',common:'Vomiting and diarrhoea can have many causes and may lead to dehydration.',care:['Take small sips of fluid if able. A pharmacist can advise on oral rehydration products.'],review:'Seek prompt medical advice if you cannot keep fluids down, have reduced urination, blood in stool, or persistent symptoms.',source:'https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/'},
+{test:/\b(abdominal pain|stomach ache|bloating|constipation)\b/i,title:'Abdominal or bowel symptoms',common:'Abdominal discomfort may have many causes; the location, duration and severity matter.',care:['Record where the discomfort occurs and any change in bowel habits.'],review:'Seek medical assessment for persistent or worsening pain. Sudden severe abdominal pain needs emergency assessment.',source:'https://www.nhs.uk/symptoms/stomach-ache/'},
+{test:/\b(burning urination|frequent urination|urgent urination|pain when peeing|dysuria)\b/i,title:'Urinary symptoms',common:'Urinary symptoms may have several causes and need assessment to establish whether infection is present.',care:['Drink fluids if appropriate for your health condition. Do not self-start antibiotics.'],review:'Contact a clinician, especially with fever, back or side pain, pregnancy, or blood in urine.',source:'https://www.nhs.uk/conditions/urinary-tract-infections-utis/'}
+);
+
+const symptomSearch=$('symptom-search'),symptomCategory=$('symptom-category'),symptomList=$('symptom-examples'),symptomPicked=$('symptom-picked'),symptomForm=$('symptom-form'),symptomOutput=$('guidance-output');
+const initialGuidance=symptomOutput.innerHTML;
+function urgentStatus(){return symptomForm.querySelector('input[name="urgent-status"]:checked')?.value||'';}
+function textSymptoms(){return [...selectedSymptoms,$('symptom-description').value.trim(),symptomSearch.value.trim()].filter(Boolean).join('; ');}
+function isUrgent(){return urgentStatus()==='yes'||urgentWords.test(textSymptoms());}
+function clearGuidance(){symptomOutput.innerHTML=initialGuidance;$('symptom-error').hidden=true;}
+function showUrgent(){
+  const root=element('div','guidance-result');symptomOutput.replaceChildren(root);
+  root.append(element('span','guide-label','URGENT SAFETY ALERT'),element('h3','','Seek emergency medical help now'));
+  guideBox(root,'Do not wait for this guide',['If the warning signs entered are present, contact emergency services or go to an emergency department immediately. This website cannot assess emergencies.'],true);
+  const call=element('a','btn btn-primary btn-wide','Call 112 in India');call.href='tel:112';root.append(call);
+  root.append(element('p','foot','Do not use this form to decide on a medicine or dose.'));
 }
-function renderGuidance(event) {
-  event.preventDefault();
-  const description = $('symptom-description').value.trim();
-  const age = $('age-group').value;
-  const duration = $('duration').value;
-  if (!description || !age || !duration) return;
-  const highRisk = $('higher-risk').checked;
-  const urgent = $('red-flag').checked || urgentWords.test(description);
-  const out = $('guidance-output'); out.replaceChildren();
-  const root = element('div', 'guidance-result'); out.append(root);
-  root.append(element('span', 'guide-label', urgent ? 'SAFETY ALERT' : 'EDUCATIONAL INFORMATION ONLY'));
-  if (urgent) {
-    root.append(element('h3', '', 'Please seek urgent medical help'));
-    guideBox(root, 'Symptoms that need prompt attention', ['Some of the symptoms you entered or selected may indicate an urgent medical problem. This non-emergency guide should not be used to assess or delay care.', 'Contact local emergency services or go to the nearest emergency department now if these symptoms are present.'], true);
-    addParagraph(root, 'No medicine, dose or schedule can be safely selected from this form.');
-  } else {
-    const topic = topics.find(t => t.test.test(description));
-    root.append(element('h3', '', topic?.title || 'General symptom considerations'));
-    addParagraph(root, topic?.common || 'Your description does not clearly match one of the limited demonstration topics. A clinician or pharmacist can help evaluate the cause and decide what is appropriate.');
-    if (highRisk || age !== 'adult') guideBox(root, 'Additional safety consideration', ['Because of the age group or medical factors selected, individual advice from a qualified clinician or pharmacist is particularly important. Do not self-select medication or doses using this demo.'], true);
-    if (duration === 'long') guideBox(root, 'Symptoms lasting more than three days', ['Arrange a non-emergency medical assessment, especially if symptoms are not improving or are worsening.'], true);
-    const box = element('div', 'guide-box'); box.append(element('h4', '', 'General self-care options'));
-    const ul = element('ul'); (topic?.care || ['Keep hydrated if appropriate and note changes in symptoms.', 'Speak with a healthcare professional for an assessment if symptoms continue.']).forEach(c => ul.append(element('li', '', c)));box.append(ul);root.append(box);
-    guideBox(root, 'When to consult a professional', [topic?.review || 'Consult a healthcare professional if symptoms persist, worsen or concern you.']);
-  }
-  guideBox(root, 'About medicine, dose, timing and route', ['Follow verified medicine labeling or your clinician’s instructions for dose, timing and route. Do not start, switch or change treatment based solely on this guide.']);
-  root.append(element('p', 'foot', 'Rule-based demo. Not a diagnosis or emergency triage service. Answers stay in your browser.'));
-  if (window.matchMedia('(max-width: 900px)').matches) { out.focus({preventScroll:true}); out.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); }
+function invalidateGuidance(){clearGuidance();if(isUrgent())showUrgent();}
+function paintSymptomList(){
+ const q=normalize(symptomSearch.value),cat=symptomCategory.value;symptomList.replaceChildren();
+ const pool=cat?(symptomGroups[cat]||[]):symptomNames;
+ const list=pool.filter(s=>!q||normalize(s).includes(q));
+ for(const name of list){const b=element('button','symptom-option'+(selectedSymptoms.has(name)?' is-added':''),(selectedSymptoms.has(name)?'✓ ':'+ ')+name);b.type='button';b.setAttribute('aria-pressed',String(selectedSymptoms.has(name)));b.addEventListener('click',()=>{if(selectedSymptoms.has(name))selectedSymptoms.delete(name);else selectedSymptoms.add(name);symptomSearch.value='';paintSymptoms();invalidateGuidance();});symptomList.append(b);}
+ if(!list.length)symptomList.append(element('p','symptom-help','No matching suggestion. Use + Add to enter your own symptom.'));
 }
-$('symptom-examples').addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-example]');
-  if (!button) return;
-  $('symptom-description').value = button.dataset.example;
-  $('symptom-description').focus();
-});
-$('symptom-form').addEventListener('submit', renderGuidance);
+function paintSymptoms(){
+ symptomPicked.replaceChildren();
+ symptomPicked.append(element('p','symptom-help',selectedSymptoms.size?selectedSymptoms.size+' selected · tap × to remove':'No symptoms selected yet'));
+ for(const name of selectedSymptoms){const b=element('button','selected-symptom',name+' ×');b.type='button';b.setAttribute('aria-label','Remove '+name);b.addEventListener('click',()=>{selectedSymptoms.delete(name);paintSymptoms();invalidateGuidance();});symptomPicked.append(b);}
+ paintSymptomList();
+}
+function addTypedSymptom(){
+ const value=symptomSearch.value.trim().slice(0,100);if(!value)return;
+ const known=symptomNames.find(s=>normalize(s)===normalize(value));
+ if(![...selectedSymptoms].some(s=>normalize(s)===normalize(value)))selectedSymptoms.add(known||value);
+ symptomSearch.value='';paintSymptoms();invalidateGuidance();
+}
+function addParagraph(parent,content){parent.append(element('p','',content));}
+function guideBox(parent,heading,paragraphs,alert=false){const box=element('div',alert?'guide-box alert':'guide-box');box.append(element('h4','',heading));paragraphs.forEach(p=>addParagraph(box,p));parent.append(box);}
+function showFormError(msg,target){const error=$('symptom-error');error.textContent=msg;error.hidden=false;if(target)target.focus();}
+function renderGuidance(event){
+ event.preventDefault();
+ if(isUrgent()){showUrgent();return;}
+ const status=urgentStatus(),age=$('age-group').value,duration=$('duration').value,severity=$('symptom-severity').value,trend=$('symptom-trend').value,risk=$('risk-status').value,temp=$('symptom-temp');
+ if(status==='unsure'){const root=element('div','guidance-result');symptomOutput.replaceChildren(root);root.append(element('h3','','Get professional advice promptly'));guideBox(root,'Uncertain warning signs',['This tool cannot rule out an emergency. Seek prompt medical advice. If you may have an emergency or severe symptoms, call 112 in India or seek emergency care.'],true);return;}
+ if(symptomSearch.value.trim())addTypedSymptom();
+ const description=textSymptoms();
+ if(!description){showFormError('Add at least one symptom or describe how you feel.',symptomSearch);return;}
+ for(const [value,id] of [[age,'age-group'],[duration,'duration'],[severity,'symptom-severity'],[trend,'symptom-trend'],[risk,'risk-status']])if(!value){showFormError('Please complete the required symptom and safety fields.',$ (id));return;}
+ if(!status){showFormError('Please answer the urgent warning signs question.',symptomForm.querySelector('input[name="urgent-status"]'));return;}
+ if(temp.value&&!temp.checkValidity()){showFormError('Enter a valid measured temperature between 30 and 45 °C.',temp);return;}
+ $('symptom-error').hidden=true;
+ const temperature=temp.value?Number(temp.value):null;
+ const root=element('div','guidance-result');symptomOutput.replaceChildren(root);
+ root.append(element('span','guide-label','EDUCATIONAL INFORMATION'),element('h3','','Your symptom summary'));
+ guideBox(root,'Symptoms reported',[description,'Age: '+$('age-group').selectedOptions[0].textContent+' · Duration: '+$('duration').selectedOptions[0].textContent,'Severity: '+severity+' · Progress: '+trend,...(temperature===null?[]:['Measured temperature: '+temperature+' °C'])]);
+ if(age==='infant'||severity==='severe'||trend==='worse'||(temperature!==null&&temperature>=40)){
+ guideBox(root,'Seek prompt medical assessment',['Your selected details warrant prompt medical assessment. For an infant under 3 months with fever of 38 °C or more, seek urgent medical care. If emergency symptoms develop, call 112 in India.'],true);
+ }else if(risk!=='no'||age!=='adult'){guideBox(root,'Additional precautions',['Individual advice from a qualified clinician is important for children, older adults, pregnancy and other health conditions. Do not self-select medicines or doses.'],true);}
+ if(duration==='long'||duration==='longer')guideBox(root,'Persistent symptoms',['Arrange a medical assessment if symptoms persist, recur or are not improving.']);
+ const matches=topics.filter(t=>t.test.test(description));
+ for(const topic of matches){
+   const box=element('div','guide-box');box.append(element('h4','',topic.title),element('p','',topic.common));
+   const ul=element('ul');topic.care.forEach(x=>ul.append(element('li','',x)));box.append(ul,element('p','',topic.review));
+   if(topic.source)box.append(sourcedLink(topic.source,'Read clinical reference ↗'));root.append(box);
+ }
+ if(!matches.length)guideBox(root,'General guidance',['This symptom does not have a specific reviewed guidance topic yet. Contact a qualified healthcare professional to discuss the cause and appropriate next steps.']);
+ else guideBox(root,'Other symptoms',['Some selected symptoms may not be covered by these topics. A clinician should assess the complete symptom pattern.']);
+ guideBox(root,'Medicine safety',['Follow verified product labels or instructions from your clinician. This tool does not recommend a medicine, dose, route or schedule.']);
+ root.append(element('p','foot','Rule-based educational guide. It cannot rule out serious illness. Answers stay in this browser.'));
+ if(window.matchMedia('(max-width: 900px)').matches){symptomOutput.focus({preventScroll:true});symptomOutput.scrollIntoView({block:'start',behavior:'auto'});}
+}
+symptomSearch.addEventListener('input',()=>{paintSymptomList();invalidateGuidance();});
+symptomSearch.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTypedSymptom();}});
+$('add-custom-symptom').addEventListener('click',addTypedSymptom);
+symptomCategory.addEventListener('change',paintSymptomList);
+symptomForm.addEventListener('input',e=>{if(e.target!==symptomSearch&&e.target!==symptomCategory)invalidateGuidance();});
+symptomForm.addEventListener('submit',renderGuidance);
+$('reset-symptoms').addEventListener('click',()=>{symptomForm.reset();selectedSymptoms.clear();paintSymptoms();clearGuidance();});
+paintSymptoms();
 
 // Page navigation: render only the selected view and preserve form state.
 const pages = Array.from(document.querySelectorAll('[data-page]'));
