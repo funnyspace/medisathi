@@ -179,6 +179,9 @@ fieldset { min-inline-size:0 }
 .selected-composition{font-weight:700;color:#137b67!important}.match-pricing{max-width:45%;min-width:95px}.match-pricing small{display:block;overflow-wrap:anywhere}.match-item>div:first-child{min-width:0;overflow-wrap:anywhere}
 .pharmacy-title{margin:22px 0 5px;color:var(--navy);font-size:17px}.pharmacy-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,auto);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.pharmacy-main{min-width:0}.pharmacy-main h4{color:var(--navy);font-size:14px;margin:0 0 4px}.pharmacy-main p,.pharmacy-main small{font-size:12px;color:#52677b;display:block;margin:3px 0;overflow-wrap:anywhere}.source-link{font-size:12px;font-weight:650;color:#137b67;text-decoration:underline;display:inline-block;margin-top:6px}.pharmacy-price{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.pharmacy-price strong{color:var(--navy);font-size:17px}.pharmacy-price small{color:#52677b;font-size:11px}.offer-label{color:#137b67;background:#e8f5ed;padding:3px 7px;border-radius:5px;font-size:11px;font-weight:700}.offer-summary{border-left:3px solid #137b67;background:#f0f7f3;padding:10px 12px;border-radius:6px;font-size:13px;color:#315c51}.price-detail-button{display:block;margin-top:7px;margin-left:auto;padding:7px 9px;min-height:36px;border-radius:7px;color:#137b67;background:#fff;border:1px solid #c1d9d1;font-size:11px;font-weight:700}
 @media(max-width:520px){.match-item{align-items:flex-start;gap:12px}.match-pricing{max-width:43%}.pharmacy-row{grid-template-columns:minmax(0,1fr) minmax(78px,auto)}.medicine-suggestions{max-height:260px}.price-detail-button{min-height:44px}}
+/* Full catalog suggestions: all reference listings, with explicit price availability. */
+.catalog-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px}.catalog-browse{border:0;border-radius:6px;background:#eaf5f0;color:#137b67;font-size:12px;font-weight:750;padding:9px 12px;min-height:38px}.catalog-count{font-size:11px;color:#52677b}.medicine-suggestions{max-height:min(420px,55vh);overscroll-behavior:contain;margin:0 0 14px;scrollbar-gutter:stable}.catalog-suggestion{display:grid;grid-template-columns:minmax(0,1fr) minmax(82px,105px);align-items:start;gap:12px;padding:13px 12px}.catalog-suggestion-main,.catalog-suggestion-cost{display:flex;flex-direction:column;gap:4px;min-width:0}.catalog-suggestion-cost{text-align:right;align-items:flex-end}.catalog-suggestion .catalog-name{font-size:15px;color:var(--navy);line-height:1.35}.catalog-suggestion .catalog-composition,.catalog-suggestion .catalog-brand{font-size:12px;color:#52677b;line-height:1.4;overflow-wrap:anywhere}.catalog-suggestion .catalog-category,.catalog-suggestion .catalog-price-note{font-size:10.5px;line-height:1.4;color:#617688;overflow-wrap:anywhere}.catalog-suggestion .catalog-known-price{font-size:15px;color:#137b67}.catalog-suggestion .catalog-unknown-price{font-size:12px;color:#52677b}.catalog-browse:focus-visible,.catalog-suggestion:focus-visible{outline:2px solid #137b67;outline-offset:-2px}
+@media(max-width:520px){.catalog-suggestion{grid-template-columns:minmax(0,1fr) minmax(74px,92px);gap:8px;padding:12px 10px}.catalog-browse{min-height:44px}.medicine-suggestions{max-height:320px}.catalog-suggestion .catalog-name{font-size:14px}}
 </style>
 </head>
 <body>
@@ -219,12 +222,12 @@ fieldset { min-inline-size:0 }
       </div>
 
       <section id="compare" data-page hidden class="section feature-section" aria-labelledby="compare-title">
-        <div class="section-intro"><div><h2 id="compare-title">Compare medicines</h2><p>Search by brand or salt. Compare listed composition, strength and pharmacy prices where available.</p></div></div>
+        <div class="section-intro"><div><h2 id="compare-title">Compare medicines</h2><p>Search any catalog medicine by brand or composition. Suggestions show the listed formula, brand and available price snapshots.</p></div></div>
         <div class="compare-layout">
           <div class="search-card">
             <label for="medicine-search">Search by medicine or ingredient</label>
-            <div class="medicine-search-area"><div class="search-input-wrap"><span aria-hidden="true">⌕</span><input id="medicine-search" type="search" enterkeyhint="search" placeholder="e.g. Dolo, paracetamol, Zerodol" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="medicine-suggestions" /></div><div id="medicine-suggestions" class="medicine-suggestions" role="listbox" aria-label="Medicine suggestions" hidden></div></div>
-            <details class="search-fallback"><summary>Choose from all matching names</summary><label for="medicine-select" class="visually-hidden">Select a medicine to compare</label><select id="medicine-select"></select></details>
+            <div class="medicine-search-area"><div class="search-input-wrap"><span aria-hidden="true">⌕</span><input id="medicine-search" type="search" enterkeyhint="search" placeholder="e.g. Dolo, paracetamol, Zerodol" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="medicine-suggestions" /></div><div class="catalog-controls"><button id="browse-catalog" class="catalog-browse" type="button" aria-controls="medicine-suggestions" aria-expanded="false">Browse all medicines</button><span id="catalog-count" class="catalog-count" aria-live="polite"></span></div><div id="medicine-suggestions" class="medicine-suggestions" role="listbox" aria-label="Medicine suggestions" hidden></div></div>
+            <details class="search-fallback"><summary>Choose from full matching list</summary><label for="medicine-select" class="visually-hidden">Select a medicine to compare</label><select id="medicine-select"></select></details>
             <div id="selected-medicine" class="selected-medicine" aria-live="polite"></div>
             <div class="soft-note"><b>Before switching</b><p>Ask your pharmacist or prescriber to confirm suitability. Matching specifications alone do not prove interchangeability.</p></div>
           </div>
@@ -295,15 +298,20 @@ const compact = s => normalize(s).replace(/ /g,'');
 const entries = catalog.flatMap(g => [g.salt,...g.brands].map((name,i)=>({id:g.id+':'+i,name,group:g,generic:i===0})));
 function matchesFor(query) {
   const q = normalize(query), cq=compact(query);
-  if(!q) return [];
+  if(!q) return [...entries].sort((a,b)=>a.name.localeCompare(b.name)||a.group.salt.localeCompare(b.group.salt));
   return entries.map(e=>{
     const n=normalize(e.name), cn=compact(e.name), salt=normalize(e.group.salt);
     let score=cn===cq?0:cn.startsWith(cq)?1:n.includes(q)||cn.includes(cq)?2:q.split(' ').every(t=>salt.includes(t))?3:99;
     return {e,score};
-  }).filter(x=>x.score<99).sort((a,b)=>a.score-b.score||a.e.name.localeCompare(b.e.name)||a.e.group.page-b.e.group.page).map(x=>x.e).slice(0,35);
+  }).filter(x=>x.score<99).sort((a,b)=>a.score-b.score||a.e.name.localeCompare(b.e.name)||a.e.group.page-b.e.group.page).map(x=>x.e);
 }
 const search=$('medicine-search'), suggestionBox=$('medicine-suggestions'), select=$('medicine-select');
 let shown=[],activeSuggestion=-1;
+const browse=$('browse-catalog'), catalogCount=$('catalog-count');
+const pricedCount=priceCatalog.length;
+const brandCount=new Set(catalog.flatMap(g=>g.brands.map(b=>normalize(b)))).size;
+const catalogSummary=entries.length+' listings · '+brandCount+' unique brands';
+catalogCount.textContent=catalogSummary;
 function resetResult(message='Search and select a medicine to see reference names.') {
   $('selected-medicine').replaceChildren(element('p','',message));
   $('results-count').textContent='Select a medicine';
@@ -312,20 +320,42 @@ function resetResult(message='Search and select a medicine to see reference name
   $('pharmacy-results').replaceChildren();
 }
 function closeSuggestions(){
-  suggestionBox.hidden=true; search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant');activeSuggestion=-1;
+  suggestionBox.hidden=true; search.setAttribute('aria-expanded','false');browse.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant');activeSuggestion=-1;
+}
+function suggestionDetails(entry){
+  const group=entry.group;
+  const product=entry.generic?undefined:findProduct(entry.name);
+  // A generic row is not a specific pack; never inherit an offer from a brand.
+  const exactSourceGroup=product&&/^paracetamol tablet 500 mg \/ 650 mg$/i.test(group.salt);
+  const p=exactSourceGroup?product:undefined;
+  const available=p?.offers.filter(o=>!o.conditional&&!o.conflict&&!o.unavailable&&Number.isFinite(o.price)).sort((a,b)=>a.price-b.price)||[];
+  const conditional=p?.offers.filter(o=>o.conditional&&!o.conflict&&!o.unavailable&&Number.isFinite(o.price)).sort((a,b)=>a.price-b.price)||[];
+  const best=available[0]||conditional[0];
+  let price='Price unavailable',priceNote='No sourced price for this listing';
+  if(best){
+    price=money(best.price);
+    priceNote=best.app+' · '+p.units+' tablets · '+(best.conditional?'Conditional offer':'Listed price')+' · snapshot';
+  }else if(p?.offers.some(o=>o.unavailable)){
+    price='Out of stock';priceNote='No available price in captured listings';
+  }
+  return {composition:p?p.composition+' · '+p.form:group.salt,brand:entry.generic?(group.brands.length?group.brands.join(', '):'Not listed'):entry.name,price,priceNote,hasPrice:!!best,sourceStatus:p?'Product listing captured; formulation not verified':'Unverified reference entry'};
 }
 function paintSuggestions(){
-  suggestionBox.replaceChildren();activeSuggestion=-1;
+  suggestionBox.replaceChildren();activeSuggestion=-1;suggestionBox.scrollTop=0;
   search.removeAttribute('aria-activedescendant');
-  if(!search.value.trim()){closeSuggestions();return;}
-  if(!shown.length){suggestionBox.append(element('p','suggestion-empty','No medicine found in the uploaded reference.'));suggestionBox.hidden=false;search.setAttribute('aria-expanded','true');return;}
-  shown.slice(0,12).forEach((entry,i)=>{
-    const item=element('button','medicine-suggestion');item.type='button';item.id='medicine-option-'+i;item.setAttribute('role','option');item.setAttribute('aria-selected','false');item.tabIndex=-1;
-    item.append(element('strong','',entry.name),element('small','',entry.generic?entry.group.category:entry.group.salt+' · '+entry.group.category));
+  catalogCount.textContent=search.value.trim()?shown.length+' matching listing'+(shown.length===1?'':'s'):catalogSummary;
+  if(!shown.length){suggestionBox.append(element('p','suggestion-empty','No medicine found. Try another brand or composition.'));suggestionBox.hidden=false;search.setAttribute('aria-expanded','true');browse.setAttribute('aria-expanded','true');return;}
+  shown.forEach((entry,i)=>{
+    const d=suggestionDetails(entry);
+    const item=element('button','medicine-suggestion catalog-suggestion');item.type='button';item.id='medicine-option-'+i;item.setAttribute('role','option');item.setAttribute('aria-selected','false');item.tabIndex=-1;
+    const main=element('span','catalog-suggestion-main'), cost=element('span','catalog-suggestion-cost');
+    main.append(element('strong','catalog-name',entry.name),element('small','catalog-composition','Composition (listed): '+d.composition),element('small','catalog-brand',(entry.generic?'Brands: ':'Brand: ')+d.brand),element('small','catalog-category',entry.group.category+' · '+d.sourceStatus));
+    cost.append(element('strong',d.hasPrice?'catalog-known-price':'catalog-unknown-price',d.price),element('small','catalog-price-note',d.priceNote));
+    item.append(main,cost);
     item.addEventListener('mousedown',event=>event.preventDefault());
     item.addEventListener('click',()=>choose(entry));suggestionBox.append(item);
   });
-  suggestionBox.hidden=false;search.setAttribute('aria-expanded','true');
+  suggestionBox.hidden=false;search.setAttribute('aria-expanded','true');browse.setAttribute('aria-expanded','true');
 }
 function fillSelect(results,selectedId=''){
   select.replaceChildren(new Option('Select a medicine',''));
@@ -333,7 +363,7 @@ function fillSelect(results,selectedId=''){
   select.value=selectedId;select.disabled=!results.length;
 }
 function refreshChoices(){
-  shown=matchesFor(search.value);fillSelect(shown);resetResult(shown.length?'Select a suggestion or choose from the list.':search.value.trim()?'No medicine found. Try another brand or salt name.':undefined);paintSuggestions();
+  shown=matchesFor(search.value);fillSelect(shown);resetResult(shown.length?'Select a medicine to compare brands and available prices.':search.value.trim()?'No medicine found. Try another brand or salt name.':undefined);paintSuggestions();
 }
 function choose(entry){
   if(!shown.some(e=>e.id===entry.id))shown=[entry,...shown];
@@ -424,7 +454,8 @@ function renderReference(entry){
   }
 }
 search.addEventListener('input',refreshChoices);
-search.addEventListener('focus',()=>{if(search.value.trim()){shown=matchesFor(search.value);paintSuggestions();}});
+search.addEventListener('focus',()=>{shown=matchesFor(search.value);paintSuggestions();});
+browse.addEventListener('click',()=>{if(!suggestionBox.hidden&&!search.value.trim()){closeSuggestions();return;}search.value='';shown=matchesFor('');fillSelect(shown);resetResult('Choose any medicine from the full catalog.');paintSuggestions();});
 search.addEventListener('keydown',event=>{
   if(event.key==='Escape'){closeSuggestions();return;}
   const buttons=[...suggestionBox.querySelectorAll('[role="option"]')];
@@ -437,7 +468,7 @@ search.addEventListener('keydown',event=>{
 });
 select.addEventListener('change',()=>{const e=entries.find(x=>x.id===select.value);if(e)choose(e);else resetResult();});
 document.addEventListener('click',event=>{if(!event.target.closest('.medicine-search-area'))closeSuggestions();});
-fillSelect([]);resetResult();
+shown=matchesFor('');fillSelect(shown);resetResult();
 
 /** Symptom information, not diagnosis or a prescribing engine. */
 const urgentWords = /\b(chest pain|crushing chest|shortness of breath|can't breathe|cannot breathe|difficulty breathing|blue lips|stroke|one.sided weakness|severe allergic|anaphylaxis|seizure|fainted|unconscious|suicidal|self.harm|confusion|blood in vomit|coughing blood|worst headache|severe dehydration)\b/i;
